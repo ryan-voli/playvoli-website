@@ -11,7 +11,7 @@ import Head from '../components/pearl/Head.astro';
 import Phone from '../components/pearl/Phone.astro';
 import Pop from '../components/pearl/Pop.astro';
 import Stores from '../components/pearl/Stores.astro';
-import { APP_SCHEMA, DOWNLOADS, FACTS, FACTS_AS_OF, FAQS, NEWS_OUTLETS, PODCASTS, FAN_QUOTES, faqSchema } from '../lib/voli-facts';
+import { APP_SCHEMA, FACTS, FACTS_AS_OF, FAQS, NEWS_OUTLETS, PODCASTS, FAN_QUOTES, faqSchema } from '../lib/voli-facts';
 import { HOME_MENU, INDEPENDENCE, SITE_URL, sectionMenu } from '../lib/site';
 import { SCREENS } from '../lib/screens';
 
@@ -50,7 +50,7 @@ const LEAGUES = [
                 </h1>
                 <p class="lede">Fantasy volleyball, live games, stats, rankings and volleyball history for NCAA <span class="nb">Division I</span> women's volleyball, MLV and LOVB, with volleyball news and podcasts in one feed. Free on iPhone and Android.</p>
                 <Stores />
-                <p class="hero__proof"><strong>{DOWNLOADS}</strong> downloads <span class="meta" aria-hidden="true">·</span> <span class="dot dot--ncaa"></span>NCAA <span class="dot dot--mlv"></span>MLV <span class="dot dot--lovb"></span>LOVB</p>
+                <p class="hero__proof"><span class="dot dot--ncaa"></span>NCAA <span class="dot dot--mlv"></span>MLV <span class="dot dot--lovb"></span>LOVB</p>
             </div>
             <div class="stage" style="--ratio:100/98">
                 <Phone screen="games" x={0} y={9} w={36} eager />
@@ -255,4 +255,5 @@ const LEAGUES = [
     .leagues .meta { margin-left: auto; font-size: 14px; }
     .chips .dot { margin-right: 4px; vertical-align: 1px; }
     .hero__proof .dot { margin: 0 2px 0 8px; }
+    .hero__proof .dot:first-child { margin-left: 0; }
 </style>

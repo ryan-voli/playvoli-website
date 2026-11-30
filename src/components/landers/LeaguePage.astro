@@ -36,7 +36,7 @@ import Steps from '../pearl/kit/Steps.astro';
 import Sticker from '../pearl/kit/Sticker.astro';
 import Stores from '../pearl/kit/Stores.astro';
 import Help from './Help.astro';
-import { DOWNLOADS, FACTS_AS_OF, PODCASTS } from '../../lib/voli-facts';
+import { FACTS_AS_OF, PODCASTS } from '../../lib/voli-facts';
 import { SITE_URL } from '../../lib/site';
 import { SCREENS } from '../../lib/screens';
 import { BRACKET, bracketPhase, promoIsLive } from '../../lib/bracket-facts';
@@ -179,26 +179,23 @@ const heroPictureType = heroPicture?.endsWith('.webp') ? 'image/webp' : heroPict
         <Qr id="ln-qr" url={url} text={pool ? `Scan with your phone to join the ${p.name} pool.` : joins ? `Scan with your phone to join the ${p.name} league.` : `Scan with your phone to listen to ${p.name} in VOLI.`} />
 
         {/* The fantasy phone on the right, the show's cover in front of it on
-            the left, the downloads chip over the phone's foot. Nothing tilts. */}
+            the left. Nothing tilts. */}
         {pool && p.art && (
             <Stack slot="art" ratioPhone="100/112">
                 <Phone screen="bracket" x={45} xm={46} y={2} ym={0} w={44} wm={50} priority />
                 <Sticker src={p.art.src} width={p.art.width} height={p.art.height} alt={p.art.alt} x={3} xm={0} y={30} ym={20} w={50} wm={52} z={2} eager />
-                <Badge value={DOWNLOADS} label="downloads" x={58} y={80} xm={48} ym={76} z={3} />
             </Stack>
         )}
         {!pool && joins && p.art && (
             <Stack slot="art" ratioPhone="100/112">
                 <Phone screen="fantasy" x={45} xm={46} y={2} ym={0} w={44} wm={50} priority />
                 <Sticker src={p.art.src} width={p.art.width} height={p.art.height} alt={p.art.alt} x={3} xm={0} y={30} ym={20} w={50} wm={52} z={2} eager />
-                <Badge value={DOWNLOADS} label="downloads" x={58} y={80} xm={48} ym={76} z={3} />
             </Stack>
         )}
         {joins && !p.art && (
             <Stack slot="art" ratioPhone="100/112">
                 <Phone screen="fantasy" x={45} xm={46} y={2} ym={0} w={44} wm={50} z={2} priority />
                 <Phone screen="games" x={4} xm={2} y={8} ym={6} w={38} wm={42} eager />
-                <Badge value={DOWNLOADS} label="downloads" x={58} y={80} xm={48} ym={76} z={3} />
             </Stack>
         )}
         {!joins && p.art && (

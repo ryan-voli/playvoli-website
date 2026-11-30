@@ -7,7 +7,6 @@
 import Pearl from '../layouts/Pearl.astro';
 import '../styles/pearl/pages/about.css';
 import Arrow from '../components/pearl/kit/Arrow.astro';
-import Badge from '../components/pearl/kit/Badge.astro';
 import Band from '../components/pearl/kit/Band.astro';
 import Btn from '../components/pearl/kit/Btn.astro';
 import Card from '../components/pearl/kit/Card.astro';
@@ -26,7 +25,7 @@ import Stack from '../components/pearl/kit/Stack.astro';
 import Sticker from '../components/pearl/kit/Sticker.astro';
 import Stores from '../components/pearl/kit/Stores.astro';
 import Tickets from '../components/pearl/kit/Tickets.astro';
-import { DOWNLOADS, DOWNLOADS_AS_OF, FACTS, FACTS_AS_OF, FAQS, faqSchema } from '../lib/voli-facts';
+import { FACTS, FACTS_AS_OF, FAQS, faqSchema } from '../lib/voli-facts';
 import { BRACKET, BRACKET_DATES, BRACKET_STATUS, bracketPhase } from '../lib/bracket-facts';
 import { INDEPENDENCE, SITE_URL, SOCIAL_LINKS } from '../lib/site';
 import { SCREENS } from '../lib/screens';
@@ -57,7 +56,6 @@ const subnav = {
 const fact = (label: string) => FACTS.find((f) => f.label === label)!.value;
 const FIGURES = [
   { value: '10', text: 'An NCAA fantasy volleyball season on VOLI runs in 10 rounds, each from Wednesday to Sunday.' },
-  { value: DOWNLOADS, text: `VOLI has ${DOWNLOADS} downloads on iPhone and Android, as of ${DOWNLOADS_AS_OF}.` },
   { value: fact('college and pro matches since 2023'), text: 'VOLI covers more than 18,700 college and pro volleyball matches played since 2023.' },
   { value: fact('NCAA player box-score lines'), text: 'VOLI holds more than 500,000 NCAA player box-score lines.' },
   { value: fact('of Division I matches since 2023 with a box score'), text: "VOLI has a box score for 99.8% of completed NCAA Division I women's matches since 2023." },
@@ -89,7 +87,7 @@ const ROADMAP = [
   },
   {
     iso: '2026-01', when: 'January 2026', what: 'App beta launch', tag: 'Done',
-    detail: 'VOLI went public with MLV fantasy for the 2026 pro season, with real managers instead of simulations. Partnerships with Major League Minute, Volley Talk and Court Captains brought in the fans most likely to put the app through its paces. The season closed with 1,300+ downloads and lessons on scoring, contract rules and the fantasy week that shaped everything after, starting with a scoring system rebuilt for the college game.',
+    detail: 'VOLI went public with MLV fantasy for the 2026 pro season, with real managers instead of simulations. Partnerships with Major League Minute, Volley Talk and Court Captains brought in the fans most likely to put the app through its paces. The season closed with lessons on scoring, contract rules and the fantasy week that shaped everything after, starting with a scoring system rebuilt for the college game.',
   },
   {
     iso: '2026-08', when: 'August 2026', what: 'NCAA fantasy launch', tag: 'Done', href: '/fantasy',
@@ -153,10 +151,9 @@ const schema = [
     <PageHero color="rose" label={['About VOLI:', 'The Volleyball Hub.']} lines={[{ text: 'For fans,', hollow: true }, 'by fans.']}>
         <p class="lede">VOLI: The Volleyball Hub is made by two volleyball fans, Ryan and Max, for everyone who follows NCAA <span class="nb">Division I</span> women's volleyball, MLV and LOVB. Free on iPhone and Android.</p>
         <Stores />
-        {/* Two phones, the downloads chip over the second, and a chat card
+        {/* Two phones and a chat card
             lifted in front of both. */}
         <Stack slot="art" ratio="100/106">
-            <Badge value={DOWNLOADS} label="downloads" x={66} xm={60} y={46} ym={44} z={3} shadow="lime" />
             <Phone screen="games" x={4} xm={2} y={0} w={44} wm={46} r={-3.75} z={2} priority />
             <Phone screen="encyclopedia" x={52} y={10} w={44} wm={46} r={7.5} eager />
             <Sticker cut="float-chat" x={10} xm={4} y={72} w={66} wm={80} r={-3.75} z={3} shadow="white" />

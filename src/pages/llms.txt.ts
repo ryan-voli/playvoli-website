@@ -2,7 +2,7 @@
 // (robots.txt points to it). It is generated from the same facts the pages
 // read, so a number here can never drift from the site.
 import type { APIRoute } from 'astro';
-import { DOWNLOADS, DOWNLOADS_AS_OF, FACTS_AS_OF, STORE } from '../lib/voli-facts';
+import { FACTS_AS_OF, STORE } from '../lib/voli-facts';
 import { BRACKET } from '../lib/bracket-facts';
 
 const SITE = 'https://playvoli.com';
@@ -25,7 +25,7 @@ const body = `# VOLI: The Volleyball Hub
 - **Transfer Portal:** the moves in women's college volleyball that the College Volleyball Transfers desk has verified: who entered the portal and where they commit. ${SITE}/cvt
 
 ## Products
-- **VOLI app** (iPhone and Android, free, no ads; ${DOWNLOADS} downloads as of ${DOWNLOADS_AS_OF})
+- **VOLI app** (iPhone and Android, free, no ads)
   - App Store: ${STORE.ios}
   - Google Play: ${STORE.android}
 - **VOLI Discord bot:** live scores, standings, stat leaders, rankings, fantasy standings and pro transactions in Discord servers. ${SITE}/discordbot

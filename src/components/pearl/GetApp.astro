@@ -4,7 +4,6 @@
 import Stores from './Stores.astro';
 import { em } from './util';
 import { qrPath } from '../../lib/qr';
-import { DOWNLOADS } from '../../lib/voli-facts';
 
 interface Props {
   /** The title; *one word* in italic navy. */
@@ -28,7 +27,7 @@ const { d, size } = qrPath(url);
             <div class="plate__copy">
                 <div class="lockup">
                     <img src="/images/appicon_sm.webp" width="140" height="140" alt="The VOLI app icon" loading="lazy">
-                    <p><strong class="lockup__name">VOLI: The Volleyball Hub</strong><span class="lockup__tag">{DOWNLOADS} downloads · Fantasy, stats, community</span></p>
+                    <p><strong class="lockup__name">VOLI: The Volleyball Hub</strong><span class="lockup__tag">Fantasy, stats, community</span></p>
                 </div>
                 <h2 class="h1" id="get-h" set:html={em(title)} />
                 <p class="lede">{lede}</p>

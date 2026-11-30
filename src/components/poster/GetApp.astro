@@ -11,7 +11,6 @@ import Cols from './Cols.astro';
 import LinkList from './LinkList.astro';
 import Qr from './Qr.astro';
 import Stores from './Stores.astro';
-import { DOWNLOADS } from '../../lib/voli-facts';
 import type { Field } from './util';
 import type { LineText, RiderLine } from './rider';
 
@@ -42,7 +41,6 @@ const {
                 <p class="lockup__t">
                     <strong class="lockup__name"><span>VOLI<span class="vh">:</span></span> <span>The Volleyball Hub</span></strong>
                     <span class="lockup__tag">Fantasy. Stats. Community.</span>
-                    <span class="lockup__dl"><b>{DOWNLOADS}</b> downloads</span>
                 </p>
             </div>
             <p class="lede">{lede ?? <Fragment>Get VOLI from the <span class="nb">App Store</span> or <span class="nb">Google Play</span>.</Fragment>}</p>
