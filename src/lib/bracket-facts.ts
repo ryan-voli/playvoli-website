@@ -28,6 +28,8 @@ export const BRACKET = {
   matches: 63,
   teams: 64,
   maxPoints: 192,
+  /** Brackets saved when picks locked on December 3, 2026. */
+  brackets: '2,674',
   /** Central Time calendar days; the contest runs on the Sponsor's Central clock. */
   fieldOn: '2026-11-29',
   firstMatchOn: '2026-12-03',
@@ -79,7 +81,7 @@ export const BRACKET_STATUS: Record<BracketPhase, { short: string; long: string 
   },
   locked: {
     short: 'Brackets are locked',
-    long: 'Brackets are locked for 2026. Follow every bracket on the leaderboard in the VOLI app.',
+    long: 'Brackets are locked for 2026, with 2,674 brackets in. Follow the leaderboard, your groups and every match live in the VOLI app, through the championship match on Sunday, December 20.',
   },
   over: {
     short: 'The 2026 challenge is complete',
@@ -89,6 +91,10 @@ export const BRACKET_STATUS: Record<BracketPhase, { short: string; long: string 
 
 /** The promos on the splash and /app come down once picks lock. */
 export const promoIsLive = (phase: BracketPhase) => phase !== 'locked' && phase !== 'over';
+
+/** Once picks lock (the page is built after the lock): nobody can enter, so
+ *  the copy follows the bracket instead of inviting anyone in. */
+export const afterLock = (phase: BracketPhase) => !promoIsLive(phase);
 
 /** What a small inline script needs to keep the status line current. */
 export const BRACKET_CLOCK = {
@@ -133,6 +139,26 @@ export const BRACKET_STEPS = [
   {
     title: 'Follow it live',
     text: "Every result scores your bracket automatically. Watch the leaderboard, see where you stand in your groups, and open anyone's bracket once picks lock.",
+  },
+];
+
+/** How to play, once picks lock: following along instead of signing up. */
+export const BRACKET_STEPS_LOCKED = [
+  {
+    title: 'Get the VOLI app',
+    text: 'VOLI is free on iPhone and Android. Open the Bracket page to see every bracket.',
+  },
+  {
+    title: 'Watch the leaderboard',
+    text: `Every result scores every bracket automatically. The leaderboard shows where all ${BRACKET.brackets} brackets stand.`,
+  },
+  {
+    title: 'Check your groups',
+    text: 'Each group has its own leaderboard. Every bracket counts in each group its owner joined and on the main leaderboard.',
+  },
+  {
+    title: 'Follow it live',
+    text: "Picks are locked, so you can open anyone's bracket. Follow every match live in VOLI, through the championship match on Sunday, December 20.",
   },
 ];
 
@@ -194,3 +220,36 @@ export const BRACKET_FAQS: Faq[] = [
     a: 'No. The College Volleyball Bracket Challenge is run by VOLI, an independent volleyball app. It is not affiliated with, sponsored by or endorsed by the NCAA.',
   },
 ];
+
+/** The answers that change once picks lock: nobody can enter any more, so
+ *  they say what happened instead of how to join. Same ids, same order. */
+const FAQS_AFTER_LOCK: Record<string, Partial<Faq>> = {
+  free: {
+    q: 'Can I still enter?',
+    a: `No. Brackets locked on Thursday, December 3, at the scheduled start of the tournament's first match, with ${BRACKET.brackets} brackets in. Entry was free, with no purchase necessary. You can still follow the leaderboard, your groups and every match in the free VOLI app.`,
+  },
+  eligible: {
+    a: "Legal residents of the 50 United States and the District of Columbia who are at least 18 and have reached the age of majority where they live (19 in Alabama and Nebraska, 21 in Mississippi). To be eligible, an entrant had to sign up for the prize in the app and save a complete bracket, all 63 picks and the tiebreaker, before brackets locked. These people cannot win: current NCAA student-athletes; staff of any NCAA school's athletics department, and staff with responsibilities within or over one; staff of any athletic conference office; VOLI's owners, officers, employees and contractors and their immediate family and household members; and anyone paid to promote the contest. The Official Rules are at playvoli.com/bracket/rules.",
+  },
+  optional: {
+    q: 'Did I have to enter for the prize to play?',
+    a: 'No. Entering for the $500 was optional, and every bracket is on the leaderboard. Only entrants who gave their birthdate and state and confirmed they were eligible before brackets locked can win the prize.',
+  },
+  dates: {
+    q: 'When did brackets lock?',
+    a: "Brackets opened on Sunday, November 29, 2026, once the 64-team field was announced, and locked on Thursday, December 3, at the scheduled start of the tournament's first match. Picks can no longer be changed. The championship match is Sunday, December 20, in San Antonio.",
+  },
+  groups: {
+    q: 'Can I follow my friends?',
+    a: "Yes. Every group has its own leaderboard in the app, and now that picks are locked you can open anyone's bracket. Each person plays one bracket, which counts in every group they joined and on the main leaderboard. Groups have no prize of their own.",
+  },
+  entries: {
+    q: 'How many brackets could I enter?',
+    a: 'One. The limit was one bracket per person and one VOLI account per person.',
+  },
+};
+
+/** The questions for the build's phase: as written until picks lock, then
+ *  with the after-lock answers. */
+export const bracketFaqs = (phase: BracketPhase): Faq[] =>
+  afterLock(phase) ? BRACKET_FAQS.map((f) => ({ ...f, ...FAQS_AFTER_LOCK[f.id] })) : BRACKET_FAQS;

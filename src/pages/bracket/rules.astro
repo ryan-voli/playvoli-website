@@ -20,7 +20,7 @@ import '../../styles/pearl/pages/bracket.css';
 import GetApp from '../../components/pearl/kit/GetApp.astro';
 import Sheet from '../../components/pearl/kit/Sheet.astro';
 import Stores from '../../components/pearl/kit/Stores.astro';
-import { BRACKET } from '../../lib/bracket-facts';
+import { BRACKET, bracketPhase, promoIsLive } from '../../lib/bracket-facts';
 import { currentBracketRules, type BracketRules } from '../../lib/bracket-rules';
 import { sectionMenu, type SectionMenu } from '../../lib/site';
 
@@ -56,7 +56,9 @@ const MENU: SectionMenu = {
   label: 'Bracket Challenge',
   base: BRACKET.path,
   sections: [
-    { id: 'how-it-works', label: 'How to play', short: 'Play' },
+    promoIsLive(bracketPhase())
+      ? { id: 'how-it-works', label: 'How to play', short: 'Play' }
+      : { id: 'how-it-works', label: 'How to follow', short: 'Follow' },
     { id: 'groups', label: 'Friends' },
     { id: 'scoring', label: 'Scoring' },
     { id: 'dates', label: 'Dates' },

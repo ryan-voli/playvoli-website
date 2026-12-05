@@ -40,7 +40,7 @@ import Stores from '../components/pearl/kit/Stores.astro';
 import Tickets from '../components/pearl/kit/Tickets.astro';
 import { faqSchema } from '../lib/voli-facts';
 import {
-  BRACKET, BRACKET_DATES, BRACKET_FAQS, BRACKET_ROUNDS, BRACKET_STATUS, BRACKET_STEPS, bracketPhase, promoIsLive,
+  BRACKET, BRACKET_DATES, BRACKET_ROUNDS, BRACKET_STATUS, BRACKET_STEPS, BRACKET_STEPS_LOCKED, bracketFaqs, bracketPhase, promoIsLive,
 } from '../lib/bracket-facts';
 import { INDEPENDENCE, sectionMenu, type SectionMenu } from '../lib/site';
 
@@ -55,7 +55,7 @@ const title = live
 const description = live
   ? "Pick the 2026 NCAA Division I women's volleyball tournament in VOLI's free bracket game. $500 cash to the top eligible bracket. Opens Nov. 29, locks Dec. 3."
   : phase === 'locked'
-    ? "The 2026 College Volleyball Bracket Challenge is under way in the VOLI app. Brackets are locked, and every pick for the NCAA Division I women's volleyball tournament is scored live."
+    ? `The 2026 College Volleyball Bracket Challenge is under way in the VOLI app: ${BRACKET.brackets} brackets are locked in, and every pick for the NCAA Division I women's volleyball tournament is scored live.`
     : "The 2026 College Volleyball Bracket Challenge, VOLI's free bracket game for the NCAA Division I women's volleyball tournament, is complete.";
 const ogImage = 'https://playvoli.com/images/bracket/bracket-challenge-2026-og.png';
 // The headline once picks lock. Before that it rides in an attribute, not in
@@ -63,6 +63,14 @@ const ogImage = 'https://playvoli.com/images/bracket/bracket-challenge-2026-og.p
 const afterHeadline = `Picks are in for ${BRACKET.season}. Follow the leaderboard in the VOLI app.`;
 
 const totalMatches = BRACKET_ROUNDS.reduce((n, r) => n + r.matches, 0);
+
+// Once picks lock nobody can enter: the steps, questions and calls to action
+// follow the bracket instead of inviting anyone to fill one out.
+const faqs = bracketFaqs(phase);
+const steps = live ? BRACKET_STEPS : BRACKET_STEPS_LOCKED;
+const popupText = live
+  ? 'The Bracket Challenge is played in the free VOLI app. Get it from the App Store or Google Play to fill out your bracket.'
+  : 'The Bracket Challenge is in the free VOLI app. Get it from the App Store or Google Play to follow the leaderboard.';
 
 // The offer: one display line, its last word in italic navy.
 const pick = `Pick all ${BRACKET.matches}`;
@@ -72,7 +80,7 @@ const MENU: SectionMenu = {
   label: 'Bracket Challenge',
   base: BRACKET.path,
   sections: [
-    { id: 'how-it-works', label: 'How to play', short: 'Play' },
+    live ? { id: 'how-it-works', label: 'How to play', short: 'Play' } : { id: 'how-it-works', label: 'How to follow', short: 'Follow' },
     { id: 'groups', label: 'Friends' },
     { id: 'scoring', label: 'Scoring' },
     { id: 'dates', label: 'Dates' },
@@ -108,7 +116,7 @@ const schema = [
       { '@type': 'ListItem', position: 2, name: 'College Volleyball Bracket Challenge', item: BRACKET.url },
     ],
   },
-  faqSchema(BRACKET_FAQS, BRACKET.url),
+  faqSchema(faqs, BRACKET.url),
 ];
 
 const FINE = 'No purchase necessary. 50 U.S. states & D.C., 18+ (19+ AL/NE, 21+ MS).';
@@ -151,19 +159,19 @@ const FINE = 'No purchase necessary. 50 U.S. states & D.C., 18+ (19+ AL/NE, 21+ 
                     <span class="bk-group__hint">If VOLI doesn't open on its own, enter this under Bracket &rarr; Group in the app.</span>
                 </div>
 
-                <p class="lede">A free bracket game for the {BRACKET.season} NCAA <span class="nb">Division I</span> women's volleyball tournament. Fill out your bracket in the VOLI app, then follow every pick on a live leaderboard.</p>
+                <p class="lede">A free bracket game for the {BRACKET.season} NCAA <span class="nb">Division I</span> women's volleyball tournament. {live ? 'Fill out your bracket in the VOLI app, then follow every pick on a live leaderboard.' : 'Brackets are locked, and every pick is scored on a live leaderboard in the VOLI app.'}</p>
 
                 <Note class="bk-status"><span data-bracket-status="long">{BRACKET_STATUS[phase].long}</span></Note>
 
                 <div class="bk-actions">
                     {/* A phone opens the app. A computer has no app to open: its button goes to the QR code. */}
-                    <Btn href="voli://bracket" id="open-bracket-btn" class="bk-open" variant="primary" size="lg">
+                    <Btn href="voli://bracket" id="open-bracket-btn" class="bk-open" variant="primary" size="lg" data-popup={popupText} data-popup-title={live ? 'Get VOLI to play' : 'Get VOLI to follow along'}>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v16h-6M3 12h12M10 7l5 5-5 5"/></svg>
                         Open the Bracket Challenge
                     </Btn>
                     <Btn href="#get" id="bk-get" class="bk-get" variant="primary" size="lg">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7 10.5l5 5 5-5M5 20h14"/></svg>
-                        Get the app to play
+                        {live ? 'Get the app to play' : 'Get the app to follow along'}
                     </Btn>
                     <Stores class="store-buttons" />
                 </div>
@@ -177,24 +185,33 @@ const FINE = 'No purchase necessary. 50 U.S. states & D.C., 18+ (19+ AL/NE, 21+ 
                     <img src="/images/bracket/bracket-challenge-2026-logo.webp" width="840" height="486" fetchpriority="high"
                          alt="College Volleyball '26 Bracket Challenge, presented by VOLI">
                 </div>
-                <Tickets label="The Bracket Challenge at a glance" items={[
+                <Tickets label="The Bracket Challenge at a glance" items={live ? [
                   { value: BRACKET.prize, label: 'cash to the top eligible bracket' },
                   { value: 'Free', label: 'to enter, with no purchase necessary' },
                   { value: String(BRACKET.matches), label: 'matches to pick, plus a tiebreaker' },
                   { value: BRACKET_DATES[0].when.replace(/^\w+, /, ''), label: 'brackets open once the field is set' },
+                ] : [
+                  { value: BRACKET.prize, label: 'cash to the top eligible bracket' },
+                  { value: BRACKET.brackets, label: 'brackets locked in on December 3' },
+                  { value: String(BRACKET.matches), label: 'matches, every pick scored live' },
+                  { value: BRACKET_DATES[BRACKET_DATES.length - 1].when.replace(/^\w+, /, ''), label: 'championship match in San Antonio' },
                 ]} />
             </div>
         </div>
     </section>
 
     <Band color="lime" id="how-it-works" kicker="How the Bracket" title={['Challenge', 'works']}>
-        <Steps items={BRACKET_STEPS} />
+        <Steps items={steps} />
     </Band>
 
     <Band color="blue" id="groups" kicker="Play against" title={['your', 'friends']}>
         <Cols ratio="56:30" gap={6}>
             <Copy>
-                <p class="lede">Before picks lock, create a group in the app and share its invite link, and your group gets its own leaderboard. Everyone still plays one bracket, which counts in every group they join and on the main leaderboard. The app also lists open groups that anyone can join without a code. Groups have no prize of their own: the {BRACKET.prize} goes to the top eligible bracket overall.</p>
+                {live ? (
+                    <p class="lede">Before picks lock, create a group in the app and share its invite link, and your group gets its own leaderboard. Everyone still plays one bracket, which counts in every group they join and on the main leaderboard. The app also lists open groups that anyone can join without a code. Groups have no prize of their own: the {BRACKET.prize} goes to the top eligible bracket overall.</p>
+                ) : (
+                    <p class="lede">Every group has its own leaderboard in the app, and now that picks are locked you can open anyone's bracket. Each person plays one bracket, which counts in every group they joined and on the main leaderboard. Groups have no prize of their own: the {BRACKET.prize} goes to the top eligible bracket overall.</p>
+                )}
             </Copy>
             <div class="bk-mark"><Mark on="blue" /></div>
         </Cols>
@@ -223,7 +240,11 @@ const FINE = 'No purchase necessary. 50 U.S. states & D.C., 18+ (19+ AL/NE, 21+ 
                 <p class="lede">One prize of {BRACKET.prize} in cash goes to the eligible entrant whose complete bracket finishes highest. VOLI funds the prize itself, and no part of it comes from entrants.</p>
                 <ul class="bk-terms">
                     <li><strong>Who can win:</strong> legal residents of the 50 United States and the District of Columbia who are at least 18 and have reached the age of majority where they live (19 in Alabama and Nebraska, 21 in Mississippi).</li>
-                    <li><strong>How to be eligible:</strong> before brackets lock, do both. Sign up for the prize in the app with your birthdate and state, and save a complete bracket, all {BRACKET.matches} picks and the tiebreaker. The birthdate and state must match your government-issued photo ID. Your birthdate is used only to confirm eligibility and is deleted on February 1, 2027.</li>
+                    {live ? (
+                        <li><strong>How to be eligible:</strong> before brackets lock, do both. Sign up for the prize in the app with your birthdate and state, and save a complete bracket, all {BRACKET.matches} picks and the tiebreaker. The birthdate and state must match your government-issued photo ID. Your birthdate is used only to confirm eligibility and is deleted on February 1, 2027.</li>
+                    ) : (
+                        <li><strong>Who was eligible:</strong> entrants who, before brackets locked, signed up for the prize in the app with their birthdate and state and saved a complete bracket, all {BRACKET.matches} picks and the tiebreaker. Entries are now closed. The winner's birthdate and state must match their government-issued photo ID. Birthdates are used only to confirm eligibility and are deleted on February 1, 2027.</li>
+                    )}
                     <li><strong>Who cannot win:</strong> current NCAA student-athletes; staff of any NCAA school's athletics department, and staff with responsibilities within or over one; staff of any athletic conference office; VOLI's owners, officers, employees and contractors and their immediate family and household members; and anyone paid to promote the contest.</li>
                     <li><strong>The winner:</strong> is notified by email and in the app within 7 days after the championship match, and has 7 days to reply with a government-issued photo ID and a signed declaration of eligibility and liability release. If they do not, the prize passes to the next eligible bracket. Payment is by ACH bank transfer, mailed check or Venmo within 30 days of verification, and goes only to the email address on the winning VOLI account. Venmo is not available for accounts that use Apple's Hide My Email.</li>
                 </ul>
@@ -238,7 +259,7 @@ const FINE = 'No purchase necessary. 50 U.S. states & D.C., 18+ (19+ AL/NE, 21+ 
     </Band>
 
     <Band color="ink" id="faq" kicker="Bracket Challenge" title="questions" tone="lime">
-        <Faq items={BRACKET_FAQS} />
+        <Faq items={faqs} />
     </Band>
 
     <Band color="blue" id="voli" title={['More', 'volleyball']} sub="in VOLI" em="volleyball">
@@ -259,13 +280,15 @@ const FINE = 'No purchase necessary. 50 U.S. states & D.C., 18+ (19+ AL/NE, 21+ 
 
     <Band color="ink" label="Contest terms" class="bk-terms-band">
         <Cols max="62rem">
-            <p class="bk-legal">NO PURCHASE NECESSARY TO ENTER OR WIN. A purchase will not improve your chances of winning. Open only to legal residents of the 50 United States and the District of Columbia who are at least 18 years old and have reached the age of majority in their state of residence. Void in Puerto Rico, all other U.S. territories and possessions, and where prohibited. Brackets lock at the scheduled start of the tournament's first match. One prize: {BRACKET.prize} cash. Subject to the <a href={BRACKET.rulesPath}>Official Rules</a>. Sponsor: VOLI LLC, 200 S 21st St STE 400A, Lincoln, NE 68510. This contest is not sponsored, endorsed or administered by, or associated with, Apple Inc. or Google LLC, and is not affiliated with, sponsored or endorsed by the NCAA.</p>
+            <p class="bk-legal">NO PURCHASE NECESSARY TO ENTER OR WIN. A purchase will not improve your chances of winning. Open only to legal residents of the 50 United States and the District of Columbia who are at least 18 years old and have reached the age of majority in their state of residence. Void in Puerto Rico, all other U.S. territories and possessions, and where prohibited. {live ? "Brackets lock at the scheduled start of the tournament's first match." : "Brackets locked at the scheduled start of the tournament's first match, on December 3, 2026. Entries are closed."} One prize: {BRACKET.prize} cash. Subject to the <a href={BRACKET.rulesPath}>Official Rules</a>. Sponsor: VOLI LLC, 200 S 21st St STE 400A, Lincoln, NE 68510. This contest is not sponsored, endorsed or administered by, or associated with, Apple Inc. or Google LLC, and is not affiliated with, sponsored or endorsed by the NCAA.</p>
         </Cols>
     </Band>
 
     <GetApp
-      lines={['Play it', { text: 'in the app', hollow: true }]}
-      lede="Fill out your bracket in the free VOLI app, on iPhone and Android."
+      lines={[live ? 'Play it' : 'Follow it', { text: 'in the app', hollow: true }]}
+      lede={live
+        ? 'Fill out your bracket in the free VOLI app, on iPhone and Android.'
+        : 'Follow the leaderboard, your groups and every match live in the free VOLI app, on iPhone and Android.'}
       links={[
         { href: BRACKET.rulesPath, label: 'Official Rules' },
         { href: '/rankings', label: 'VOLI Top 100' },
@@ -293,6 +316,12 @@ const FINE = 'No purchase necessary. 50 U.S. states & D.C., 18+ (19+ AL/NE, 21+ 
             return raw.length >= 4 && raw.length <= 10 ? raw : '';
         })();
         var bracketDeepLink = groupCode ? 'voli://bracket?g=' + groupCode : 'voli://bracket';
+        // Once picks lock a friend group can no longer be joined; an official
+        // group still can, through this same link.
+        function bkLocked() {
+            var p = document.documentElement.getAttribute('data-bracket-phase');
+            return p === 'locked' || p === 'over';
+        }
 
         (function () {
             if (!groupCode) return;
@@ -303,14 +332,17 @@ const FINE = 'No purchase necessary. 50 U.S. states & D.C., 18+ (19+ AL/NE, 21+ 
             if (block && code) {
                 code.textContent = groupCode;
                 block.hidden = false;
+                var hint = block.querySelector('.bk-group__hint');
+                if (hint && bkLocked()) {
+                    hint.textContent = 'Friend groups closed when picks locked. An official group can still be joined: open this link again once VOLI is installed.';
+                }
             }
             // Once picks lock a friend group can no longer be joined, so the
             // headline stays as it is; the code still shows and still rides in
             // the link, because an open group can be joined at any time.
-            var phase = document.documentElement.getAttribute('data-bracket-phase');
             var heading = document.getElementById('bracket-heading');
             var invite = document.getElementById('bk-invite');
-            if (heading && invite && phase !== 'locked' && phase !== 'over') {
+            if (heading && invite && !bkLocked()) {
                 heading.innerHTML = invite.innerHTML;
             }
             try { gtag('event', 'bracket_group_invite', { 'lander': 'bracket' }); } catch (e) {}
@@ -331,6 +363,9 @@ const FINE = 'No purchase necessary. 50 U.S. states & D.C., 18+ (19+ AL/NE, 21+ 
         function showAppDownloadPopup() {
             if (document.querySelector('.bk-popup-overlay')) return;
             var opener = document.activeElement;
+            var openBtn = document.getElementById('open-bracket-btn');
+            var popupText = (openBtn && openBtn.getAttribute('data-popup')) || 'The Bracket Challenge is in the free VOLI app.';
+            var popupTitle = (openBtn && openBtn.getAttribute('data-popup-title')) || 'Get VOLI';
             var overlay = document.createElement('div');
             overlay.className = 'dlg bk-popup-overlay';
 
@@ -341,9 +376,11 @@ const FINE = 'No purchase necessary. 50 U.S. states & D.C., 18+ (19+ AL/NE, 21+ 
             popup.setAttribute('aria-labelledby', 'bk-popup-title');
             popup.setAttribute('aria-describedby', 'bk-popup-text');
             popup.innerHTML = '\
-                <h2 id="bk-popup-title">Get VOLI to play</h2>\
-                <p id="bk-popup-text">The Bracket Challenge is played in the free VOLI app. Get it from the App Store or Google Play to fill out your bracket.' +
-                (groupCode ? ' Then join your friends with group code <strong>' + groupCode + '</strong>.' : '') + '</p>\
+                <h2 id="bk-popup-title">' + popupTitle + '</h2>\
+                <p id="bk-popup-text">' + popupText +
+                (!groupCode ? ''
+                    : bkLocked() ? ' Friend groups closed when picks locked. If <strong>' + groupCode + '</strong> is an official group, open this link again once VOLI is installed to join it.'
+                    : ' Then join your friends with group code <strong>' + groupCode + '</strong>.') + '</p>\
                 <button type="button" id="close-popup" class="btn">Got it</button>\
             ';
 

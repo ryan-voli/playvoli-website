@@ -19,6 +19,9 @@
 //     668 AVCA Coaches Polls since 1982
 //   13 active podcasts, 949 episodes; 20 news outlets, 1,875 stories (DB, 27 Nov 2026)
 
+// The bracket's own facts (its file imports only a type from here, so no cycle).
+import { BRACKET } from './bracket-facts';
+
 export const FACTS_AS_OF = 'October 2026';
 
 export const FACTS = [
@@ -54,7 +57,7 @@ export const FAQS: Faq[] = [
   {
     id: 'bracket',
     q: 'Does VOLI have a bracket challenge for the NCAA volleyball tournament?',
-    a: "Yes. The College Volleyball Bracket Challenge is a free bracket game in the VOLI app for the NCAA Division I women's volleyball tournament. You pick the winner of all 63 matches, follow a live leaderboard, and can play against your friends in a group. In 2026 one $500 cash prize goes to the top eligible bracket: no purchase necessary, open to legal residents of the 50 U.S. states and D.C. who are 18 or older and have reached the age of majority in their state. How it works is at playvoli.com/bracket and the Official Rules are at playvoli.com/bracket/rules.",
+    a: `Yes. The College Volleyball Bracket Challenge is a free bracket game in the VOLI app for the NCAA Division I women's volleyball tournament. You pick the winner of all 63 matches, follow a live leaderboard, and can play against your friends in a group. In 2026 brackets locked on December 3 with ${BRACKET.brackets} brackets in, and one $500 cash prize goes to the top eligible bracket under the Official Rules. How it works is at playvoli.com/bracket and the Official Rules are at playvoli.com/bracket/rules.`,
   },
   {
     id: 'box-scores',

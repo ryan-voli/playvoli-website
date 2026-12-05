@@ -26,7 +26,7 @@ import Sticker from '../components/pearl/kit/Sticker.astro';
 import Stores from '../components/pearl/kit/Stores.astro';
 import Tickets from '../components/pearl/kit/Tickets.astro';
 import { FACTS, FACTS_AS_OF, FAQS, faqSchema } from '../lib/voli-facts';
-import { BRACKET, BRACKET_DATES, BRACKET_STATUS, bracketPhase } from '../lib/bracket-facts';
+import { BRACKET, BRACKET_DATES, BRACKET_STATUS, bracketPhase, promoIsLive } from '../lib/bracket-facts';
 import { INDEPENDENCE, SITE_URL, SOCIAL_LINKS } from '../lib/site';
 import { SCREENS } from '../lib/screens';
 import { emWidth } from '../lib/designer-metrics';
@@ -242,10 +242,16 @@ const schema = [
         </Cell>
         <Cell color="rose" as="h3" lines={[{ text: 'College Volleyball', size: 'sm', hollow: true }, 'Bracket', 'Challenge']}>
             <Note><span data-bracket-status="long">{BRACKET_STATUS[phase].long}</span></Note>
-            <p class="lede">Pick the winner of all 63 matches of the NCAA <span class="nb">Division I</span> women's volleyball tournament in the free VOLI app, and follow your bracket on a live leaderboard.</p>
+            {promoIsLive(phase) ? (
+                <p class="lede">Pick the winner of all 63 matches of the NCAA <span class="nb">Division I</span> women's volleyball tournament in the free VOLI app, and follow your bracket on a live leaderboard.</p>
+            ) : (
+                <p class="lede">A free bracket game for the NCAA <span class="nb">Division I</span> women's volleyball tournament, with every pick of all 63 matches scored on a live leaderboard in the free VOLI app.</p>
+            )}
             <Tickets class="abt-tickets" size={3.5} label="The Bracket Challenge at a glance" items={[
               { value: BRACKET.prize, label: 'cash to the top eligible bracket' },
-              { value: String(BRACKET.matches), label: 'matches to pick, free to play' },
+              promoIsLive(phase)
+                ? { value: String(BRACKET.matches), label: 'matches to pick, free to play' }
+                : { value: BRACKET.brackets, label: 'brackets locked in on December 3' },
             ]} />
             <p class="fine">No purchase necessary. 50 U.S. states &amp; D.C., 18+ (19+ AL/NE, 21+ MS). <a href={BRACKET.rulesPath}>Official Rules</a> apply.</p>
             <div class="btns">
