@@ -62,4 +62,6 @@ export interface Lander {
   about?: string[];
   /** The podcast band shows the app's podcast player (a capture of this show's episode). */
   player?: boolean;
+  /** Keep the page out of search for now: no sitemap, footer or llms.txt entry either. */
+  noindex?: boolean;
 }

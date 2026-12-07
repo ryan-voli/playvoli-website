@@ -1,0 +1,120 @@
+---
+// Watch Party Trivia: the one-night trivia game at VOLI's national
+// championship watch party. A QR code at the party opens this page; the
+// button opens the game in the app (voli://watchparty), which is also what
+// puts the game's card on that phone's Home screen. NOT INDEXED YET (owner,
+// 5 Dec 2026): kept out of search, the sitemap, the footer and llms.txt.
+//
+// Only what is settled is written here: it is trivia, it is played in the
+// VOLI app at the watch party, and the winner gets $100 of their tab covered
+// by VOLI. The date, the place and the rules are not on the page yet.
+import Pearl from '../layouts/Pearl.astro';
+import '../styles/pearl/pages/landers.css';
+import Band from '../components/pearl/kit/Band.astro';
+import Btn from '../components/pearl/kit/Btn.astro';
+import GetApp from '../components/pearl/kit/GetApp.astro';
+import PageHero from '../components/pearl/kit/PageHero.astro';
+import Phone from '../components/pearl/kit/Phone.astro';
+import Qr from '../components/pearl/kit/Qr.astro';
+import Stack from '../components/pearl/kit/Stack.astro';
+import Steps from '../components/pearl/kit/Steps.astro';
+import Stores from '../components/pearl/kit/Stores.astro';
+import Help from '../components/landers/Help.astro';
+import { SITE_URL } from '../lib/site';
+
+const title = 'Watch Party Trivia: Play in the VOLI App | VOLI';
+const description =
+  "Play trivia at VOLI's national championship watch party. Open the game in the free VOLI app. The winner gets $100 of their tab covered by VOLI.";
+const url = `${SITE_URL}/watchparty`;
+const link = 'voli://watchparty';
+
+const subnav = {
+  label: 'Watch Party Trivia',
+  items: [
+    { href: '#play', label: 'Play' },
+    { href: '#how', label: 'How it works', short: 'How' },
+  ],
+};
+---
+
+<Pearl title={title} description={description} subnav={subnav} noindex>
+    <PageHero color="lime" id="play" label={['National championship watch party.', 'One night only.']} lines={[{ text: 'Watch party', hollow: true }, 'trivia']} em="trivia" fit="same">
+        <p class="lede">Play trivia in the VOLI app at the national championship watch party. The winner gets $100 of their tab covered by VOLI.</p>
+        <div class="btns">
+            <Btn href={link} id="open-trivia-btn" variant="primary" track="watchparty_open:watchparty_trivia" data-ln-deep data-ln-help="ln-help-trivia" data-ln-get="#ln-stores">Open trivia in VOLI</Btn>
+        </div>
+        <Help
+          id="ln-help-trivia"
+          phone="VOLI did not open on this phone. Get it free below, then tap Open trivia in VOLI again."
+          qr="Trivia opens in VOLI on your phone. Scan the code below with your phone's camera, then tap Open trivia in VOLI."
+          desk="Trivia opens in VOLI on your phone. Open playvoli.com/watchparty there and tap Open trivia in VOLI."
+        />
+        <div class="ln-get" id="ln-stores">
+            <p class="label">No app yet? VOLI is free</p>
+            <Stores />
+        </div>
+        <Qr id="ln-qr" url={url} text="Scan with your phone to open Watch Party Trivia." />
+
+        <Stack slot="art" ratioPhone="100/112">
+            <Phone screen="games" x={28} xm={25} y={2} ym={0} w={44} wm={50} priority />
+        </Stack>
+    </PageHero>
+
+    <Band color="ink" id="how" title="How it works" tone="lime" ptPhone={7}>
+        <Steps items={[
+          { title: 'Get VOLI', text: 'Download VOLI, free on iPhone and Android.' },
+          { title: 'Tap open', text: 'On your phone, tap Open trivia in VOLI on this page. The game opens in the app and its card appears on your Home screen.' },
+          { title: 'Play at the party', text: 'Play along at the watch party. The winner gets $100 of their tab covered by VOLI.' },
+        ]} />
+    </Band>
+
+    <GetApp
+      color="blue"
+      links={[
+        { href: '/', label: 'Everything in VOLI' },
+        { href: '/bracket', label: 'Bracket Challenge' },
+        { href: '/about', label: 'About VOLI' },
+      ]}
+    />
+
+    {/* The button is a voli:// link, as on the league pages: on a phone it is
+        followed and, if the app has not opened two seconds later, the note
+        says how to get it and the store buttons come into view; on a computer
+        the note points the visitor to their phone. */}
+    <script is:inline slot="scripts">
+        (function () {
+            var ua = navigator.userAgent || '';
+            var phone = /iPad|iPhone|iPod|Android/i.test(ua) || (/Macintosh/i.test(ua) && 'ontouchend' in document);
+            var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function bring(el) {
+                if (!el) return;
+                setTimeout(function () { el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); }, 300);
+            }
+
+            function help(a, onPhone) {
+                var note = document.getElementById(a.getAttribute('data-ln-help'));
+                if (!note) return;
+                var qr = document.getElementById('ln-qr');
+                var qrShown = !!(qr && qr.offsetParent !== null && note.hasAttribute('data-qr'));
+                var pick = onPhone ? 'phone' : qrShown ? 'qr' : 'desk';
+                var line = note.querySelector('span') || note;
+                note.hidden = false;
+                requestAnimationFrame(function () { line.textContent = note.getAttribute('data-' + pick); });
+                if (pick === 'phone') bring(document.querySelector(a.getAttribute('data-ln-get')));
+                else if (pick === 'qr') bring(qr);
+            }
+
+            [].forEach.call(document.querySelectorAll('a[data-ln-deep]'), function (a) {
+                a.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    if (!phone) { help(a, false); return; }
+                    window.location.href = a.getAttribute('href');
+                    setTimeout(function () {
+                        if (!document.hidden) help(a, true);
+                    }, 2000);
+                });
+            });
+        })();
+    </script>
+</Pearl>

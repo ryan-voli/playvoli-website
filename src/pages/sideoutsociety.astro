@@ -1,0 +1,61 @@
+---
+// Side Out Society, the women's volleyball podcast with Tiffany Oshinsky and
+// Lindsay Harwood. NOT INDEXED YET (owner, 5 Dec 2026): the page is kept out
+// of search, the sitemap, the footer and llms.txt until he says so.
+//
+// The page is built like the other shows' league pages: once LEAGUE holds
+// the show's league link, the hero becomes "Join the Side Out Society
+// league" and the podcast moves to its own band. Until then there is no
+// league to open, so the page leads with listening (as Court Captains does).
+import LeaguePage from '../components/landers/LeaguePage.astro';
+import type { Lander } from '../components/landers/lander';
+
+// voli://league/<league id>/<join code>, as on /volleytalk and /mlm. Side Out
+// Society has no fantasy league in VOLI yet (content.podcasts.fantasy_league
+// is empty, 5 Dec 2026): fill this in when it exists.
+const LEAGUE: string | undefined = undefined;
+
+const shared = {
+  slug: 'sideoutsociety',
+  name: 'Side Out Society',
+  color: 'rose',
+  noindex: true,
+  podcast: 'voli://podcast/13994987-afea-446c-b501-13786935f27c',
+  track: 'sideoutsociety',
+  // Our own hosted copy of the show's cover (the one the app shows).
+  art: {
+    src: 'https://api.playvoli.com/storage/v1/object/public/hosted/podcast%20art/13994987-afea-446c-b501-13786935f27c.webp',
+    width: 800,
+    height: 800,
+    alt: 'Cover art of the Side Out Society podcast',
+  },
+  show: 'Side Out Society',
+  showTitle: ['Side Out', 'Society'],
+  about: [
+    "Side Out Society is a podcast about the culture, stories and personalities of women's volleyball, from NCAA powerhouses to the pros and Team USA, hosted by Tiffany Oshinsky and Lindsay Harwood.",
+    'They cover the matches, the moments and what goes on behind the scenes, for longtime fans and for anyone new to the sport.',
+  ],
+} satisfies Partial<Lander>;
+
+const lander: Lander = LEAGUE
+  ? {
+      ...shared,
+      title: 'Join the Side Out Society Fantasy Volleyball League | VOLI',
+      description: 'Join the Side Out Society fantasy volleyball league with Tiffany Oshinsky and Lindsay Harwood, then listen to the podcast in VOLI. Free on iPhone and Android.',
+      label: ['Fantasy volleyball.', 'Free on iPhone and Android.'],
+      lines: [{ text: 'Join the', hollow: true }, ['Side Out', 'Society'], { text: 'league', hollow: true }],
+      lede: 'Play fantasy volleyball with Tiffany Oshinsky and Lindsay Harwood and compete with fellow Side Out Society fans. The league is free to join in the VOLI app.',
+      league: LEAGUE,
+    }
+  : {
+      ...shared,
+      title: 'Listen to the Side Out Society Volleyball Podcast | VOLI',
+      description: "Listen to Side Out Society, a women's volleyball podcast with Tiffany Oshinsky and Lindsay Harwood, free in VOLI. Stream or download on iPhone and Android.",
+      label: ['A volleyball podcast.', 'Free in the VOLI app.'],
+      lines: [{ text: 'Listen to', hollow: true }, ['Side Out', 'Society']],
+      em: 'Listen',
+      lede: "The culture, stories and personalities of women's volleyball, with Tiffany Oshinsky and Lindsay Harwood. Side Out Society is free to stream or download in the VOLI app.",
+    };
+---
+
+<LeaguePage lander={lander} />

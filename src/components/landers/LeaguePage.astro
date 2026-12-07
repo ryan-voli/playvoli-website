@@ -132,7 +132,7 @@ const heroPicture = pool ? SCREENS.bracket.src : joins ? SCREENS.fantasy.src : p
 const heroPictureType = heroPicture?.endsWith('.webp') ? 'image/webp' : heroPicture?.endsWith('.svg') ? 'image/svg+xml' : 'image/jpeg';
 ---
 
-<Pearl title={hero.title} description={hero.description} section={pool ? 'bracket' : 'fantasy'} subnav={subnav} schema={schema}>
+<Pearl title={hero.title} description={hero.description} section={pool ? 'bracket' : 'fantasy'} subnav={subnav} schema={schema} noindex={p.noindex}>
     {heroPicture && <link rel="preload" as="image" href={heroPicture} type={heroPictureType} fetchpriority="high" slot="head" />}
 
     <PageHero color={p.color} id={heroId} label={hero.label} lines={hero.lines} em={hero.em} fit="same">
