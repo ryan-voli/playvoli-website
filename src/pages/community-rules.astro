@@ -1,0 +1,135 @@
+---
+// The VOLI Community Rules: how members treat each other, how threads, polls
+// and community points work, why something gets removed and how to appeal.
+//
+// The wording is the owner's approved text, the same words the app shows on
+// its Legal screen. It is built into the page from lib/community-rules (see
+// the note there), so the whole document is in the HTML for anyone reading
+// without scripts: search engines, AI crawlers and app-store reviewers
+// included. Nothing is fetched and nothing here rewrites a word of it.
+//
+// The page is the legal pages' reading sheet. The short version (seven rules)
+// opens it as ruled rows; each section after it is an h2 the contents list
+// picks up. A table of sentences is a real table on a wide screen and a run
+// of short blocks on a phone (styles in pages/community-rules.css).
+import Pearl from '../layouts/Pearl.astro';
+import '../styles/pearl/pages/legal.css';
+import '../styles/pearl/pages/community-rules.css';
+import GetApp from '../components/pearl/kit/GetApp.astro';
+import Sheet from '../components/pearl/kit/Sheet.astro';
+import Stores from '../components/pearl/kit/Stores.astro';
+import { COMMUNITY_RULES as R, RULES_PATH, columnKind, isoDate, rulesInline, rulesSlug } from '../lib/community-rules';
+import { SITE_URL } from '../lib/site';
+
+const url = `${SITE_URL}${RULES_PATH}`;
+const description =
+  'The VOLI Community Rules: how members treat each other, how threads, polls and community points work, why posts get removed, and how to report or appeal.';
+
+const subnav = {
+  label: 'Legal',
+  items: [
+    { href: '/privacy', label: 'Privacy' },
+    { href: '/terms', label: 'Terms' },
+    { href: RULES_PATH, label: 'Community rules', current: true },
+    { href: '/bracket/rules', label: 'Bracket rules' },
+  ],
+};
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: R.title,
+    description,
+    dateModified: isoDate(R.updated),
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    inLanguage: 'en-US',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    '@id': `${url}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'VOLI', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Community Rules', item: url },
+    ],
+  },
+];
+---
+
+<Pearl
+  title="VOLI Community Rules: Conduct, Threads, Polls and Points"
+  description={description}
+  subnav={subnav}
+  schema={schema}
+>
+    <Sheet color="rose" label="VOLI: The Volleyball Hub" title={['Community', 'rules']} em="Community" meta={`Updated ${R.updated}`} toc>
+        <Fragment slot="lede">
+            <p>How VOLI's community works: how members treat each other, how threads, polls and community points work, why something gets removed and what happens next.</p>
+            <p class="body">Read them with the <a class="link" href="/terms">Terms of Use</a> and the <a class="link" href="/privacy">Privacy Policy</a>. The same rules are in the VOLI app.</p>
+            <Stores />
+        </Fragment>
+
+        <section id={rulesSlug(R.shortTitle)}>
+            <h2>{R.shortTitle}</h2>
+            <p class="lead">{R.intro}</p>
+            <ol class="seven">
+                {R.short.map((rule) => (
+                    <li>
+                        <p class="seven__t">{rule.lead}</p>
+                        {rule.detail && <p class="seven__d">{rule.detail}</p>}
+                    </li>
+                ))}
+            </ol>
+            <p>{R.outro}</p>
+        </section>
+
+        {R.sections.map((section) => (
+            <section id={rulesSlug(section.title)}>
+                <h2>{section.title}</h2>
+                {section.blocks.map((block) => {
+                  if (block.type === 'text') return <p set:html={rulesInline(block.text)} />;
+                  if (block.type === 'list') {
+                    const List = block.ordered ? 'ol' : 'ul';
+                    return <List>{block.items.map((item) => <li set:html={rulesInline(item)} />)}</List>;
+                  }
+                  const kinds = block.columns.map(columnKind);
+                  const wide = block.columns.length > 2;
+                  return (
+                    <div class="tblwrap" role="region" aria-label={`${section.title}: ${block.columns.join(', ')}`} tabindex="0">
+                        <table class:list={['tbl', 'rules-tbl', wide ? 'rules-tbl--stack' : 'rules-tbl--pair', { 'rules-tbl--fig': kinds.includes('fig') }]}>
+                            <thead>
+                                <tr>{block.columns.map((c, i) => <th scope="col" class={kinds[i] === 'fig' ? undefined : kinds[i]}>{c}</th>)}</tr>
+                            </thead>
+                            <tbody>
+                                {block.rows.map((row) => (
+                                    <tr>
+                                        {row.map((cell, i) =>
+                                          i === 0
+                                            ? <th scope="row" set:html={rulesInline(cell)} />
+                                            : <td class={kinds[i]} data-label={block.columns[i]} set:html={rulesInline(cell)} />
+                                        )}
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                  );
+                })}
+            </section>
+        ))}
+
+        <hr>
+        <p class="fine">Questions about these rules go to <a href="mailto:support@playvoli.com">support@playvoli.com</a>. The agreement behind them is the <a href="/terms">Terms of Use</a>, how VOLI handles your information is in the <a href="/privacy">Privacy Policy</a>, and the College Volleyball Bracket Challenge has its own <a href="/bracket/rules">Official Rules</a>.</p>
+    </Sheet>
+
+    <GetApp color="blue" links={[
+      { href: '/terms', label: 'Terms of Use' },
+      { href: '/privacy', label: 'Privacy Policy' },
+      { href: '/bracket/rules', label: 'Bracket rules' },
+      { href: '/about', label: 'About VOLI' },
+    ]} />
+</Pearl>

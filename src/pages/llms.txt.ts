@@ -55,6 +55,7 @@ const body = `# VOLI: The Volleyball Hub
 - The Court Captains podcast in VOLI: ${SITE}/courtcaptains
 - ${BRACKET.name} (how it works, scoring, dates, the ${BRACKET.prize} prize): ${BRACKET.url}
 - Bracket Challenge Official Rules: ${BRACKET.rulesUrl}
+- VOLI Community Rules (conduct, threads, polls, community points, removals, reports and appeals): ${SITE}/community-rules
 - The current VOLI Top 100 (updates each Monday): ${SITE}/rankings
 - How VOLI's numbers work (VOLI Top 100, chance to win): ${SITE}/methods
 - About VOLI: ${SITE}/about

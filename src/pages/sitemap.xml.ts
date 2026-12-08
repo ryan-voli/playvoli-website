@@ -26,6 +26,7 @@ const PAGES: { path: string; priority: string; changefreq: string }[] = [
   { path: '/partner', priority: '0.5', changefreq: 'monthly' },
   { path: '/privacy', priority: '0.2', changefreq: 'yearly' },
   { path: '/terms', priority: '0.2', changefreq: 'yearly' },
+  { path: '/community-rules', priority: '0.3', changefreq: 'monthly' },
 ];
 
 export const GET: APIRoute = () => {

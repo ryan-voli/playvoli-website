@@ -130,6 +130,7 @@ export const FOOTER_GROUPS: FooterGroup[] = [
     links: [
       { href: '/privacy', label: 'Privacy' },
       { href: '/terms', label: 'Terms' },
+      { href: '/community-rules', label: 'Community rules' },
       { href: '/bracket/rules', label: 'Bracket rules' },
     ],
   },

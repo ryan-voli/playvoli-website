@@ -1,0 +1,695 @@
+{
+  "title": "VOLI Community Rules",
+  "updated": "December 8, 2026",
+  "version": 1,
+  "shortTitle": "The short version",
+  "intro": "VOLI's community is for talking volleyball with people who love it. Seven rules cover almost everything:",
+  "short": [
+    {
+      "lead": "Go after the play, never the person.",
+      "detail": "Disagree as hard as you like about a match, a ranking or a roster move."
+    },
+    {
+      "lead": "No harassment, hate, threats or sexual content.",
+      "detail": "Not as a joke, not in a username, not in a poll."
+    },
+    {
+      "lead": "Players, coaches and officials are real people.",
+      "detail": "Many are college students and some are under 18. Their play is fair game. Their bodies, families and private lives are not."
+    },
+    {
+      "lead": "No spam, ads, betting promotion or scams.",
+      "detail": ""
+    },
+    {
+      "lead": "One account each, and be who you say you are.",
+      "detail": ""
+    },
+    {
+      "lead": "Points reward taking part.",
+      "detail": "Posting filler or trading reactions to collect them loses them."
+    },
+    {
+      "lead": "See something that breaks the rules? Report it and move on.",
+      "detail": "Moderators can remove posts, mute, suspend and close accounts."
+    }
+  ],
+  "outro": "The sections below say what each rule means in practice, how threads, polls and community points work, why something gets removed, and what happens next.",
+  "sections": [
+    {
+      "title": "Where these rules apply",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The rules cover everything a member writes, names or uploads in VOLI, in the app and on the web."
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "**Threads.** The official NCAA, MLV and LOVB threads, threads members start, game threads and polls.",
+            "**Private chats.** Fantasy league chats and any other members-only chat. Private does not mean exempt.",
+            "**Comments and submissions.** Comments on podcast episodes, AMA questions and This or That entries.",
+            "**Names.** Usernames, fantasy team names, league names, bracket and group names, thread titles, poll questions and answers.",
+            "**Profiles.** Your photo and anything else shown on your public profile.",
+            "**Reports.** A report made to get someone in trouble, knowing it is false, breaks the rules too."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "They apply to every account: members, creators, players, teams and VOLI staff. VOLI is for people 13 and older, and members aged 13 to 17 need a parent or guardian's consent, as the Terms of Use already say."
+        },
+        {
+          "type": "text",
+          "text": "Behaviour outside VOLI counts when it targets a VOLI member or is organised here, for example calling on a thread to flood a player's social accounts."
+        }
+      ]
+    },
+    {
+      "title": "How to treat each other",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Argue about volleyball as hard as you like. The line is the person: a take can be terrible, the member who posted it is off limits."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Rule",
+            "Not allowed",
+            "Still fine"
+          ],
+          "rows": [
+            [
+              "Harassment",
+              "Insults aimed at a member, following someone from thread to thread, piling on, carrying on after being asked to stop, mocking someone for a report they made",
+              "\"That ranking is wrong, and here is why\""
+            ],
+            [
+              "Hate",
+              "Slurs, stereotypes or attacks about race, ethnicity, nationality, religion, sex, gender identity, sexual orientation, disability, age or body. Symbols and coded versions count",
+              "Talking about a team's style, a program's history, a league's decisions"
+            ],
+            [
+              "Threats and violence",
+              "Threatening anyone, wishing injury or death on anyone, telling someone to hurt themselves, celebrating an injury",
+              "\"They are going to get swept on Saturday\""
+            ],
+            [
+              "Sexual content",
+              "Explicit text, images, GIFs or links. Sexual or romantic comments about any member, player, coach or official",
+              "Nothing sexual belongs here, so there is no fine version"
+            ],
+            [
+              "Language",
+              "Slurs and strong swearing. The filter stars them in posts and refuses them in names. Respelling a word to get past the filter is a violation of its own",
+              "Everyday words such as suck, damn, hell and crap"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Three things have no warning step. Each one closes the account the first time:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Any sexual content involving a minor. It is also reported to the authorities.",
+            "A credible threat against a person, a team or an event.",
+            "Posting someone's private information to get them harassed."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Jokes are judged by how they read to the person they are about, not by what the poster meant."
+        }
+      ]
+    },
+    {
+      "title": "Players, coaches and other real people",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The people VOLI covers are real. Many are college students and some are under 18. Talk about how they play and leave the rest of their lives alone."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Subject",
+            "Fine",
+            "Not allowed"
+          ],
+          "rows": [
+            [
+              "Performance",
+              "Stats, form, decisions, results, lineups, how a player fits a system",
+              "Wishing a player hurt, or calling for a player or coach to be abused"
+            ],
+            [
+              "Bodies and looks",
+              "Listed height and reach as they bear on play",
+              "Comments on a body, weight, looks or clothing. Anything sexual or romantic, at any age"
+            ],
+            [
+              "Private life",
+              "What the player, team or league has made public",
+              "Family, relationships, health, grades, discipline or legal trouble that has not been publicly reported"
+            ],
+            [
+              "Private information",
+              "Official team and league pages",
+              "Home or dorm addresses, phone numbers, class schedules, private accounts, travel details, private messages shared without consent"
+            ],
+            [
+              "Transfers and rumours",
+              "News with its source. A rumour labelled as a rumour, with where it came from",
+              "Invented sources. Rumours about injuries, eligibility or conduct stated as fact"
+            ],
+            [
+              "Contacting them",
+              "Supporting a player on their own public pages",
+              "Messaging or tagging a player about your fantasy score, your bracket or a lost bet, or asking others to"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The same standard covers coaches, officials, team staff, broadcasters and journalists."
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "**Minors.** Recruits and some college players are under 18. Sexual or suggestive content about a minor closes the account the first time and is reported to the authorities.",
+            "**Impersonation.** Do not pose as a player, coach, team, league, journalist or VOLI staff member in a username, a photo or a post. Player, team and creator accounts are set by VOLI, never claimed by a name. A fan or parody name has to make clear it is not the real person.",
+            "**Players who are members.** A player or coach with a VOLI account gets every protection above, and follows every rule here."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Keep it volleyball and clean",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "VOLI's threads are for volleyball: NCAA, MLV and LOVB. Anything that crowds that out, or uses the community to sell, scam or cheat, is removed."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Rule",
+            "Not allowed",
+            "Still fine"
+          ],
+          "rows": [
+            [
+              "Spam",
+              "The same post in several threads, flooding, walls of capitals or emoji, posts made by a script or a bot",
+              "Posting often because you have a lot to say"
+            ],
+            [
+              "Promotion",
+              "Accounts that exist to advertise. Promoting other apps, products or services without VOLI's permission. Referral and affiliate links",
+              "Sharing your own volleyball writing, video or podcast in a thread where it fits, as a member who also takes part"
+            ],
+            [
+              "Betting",
+              "Sportsbook promotion, odds or picks for sale, betting on college players, blaming a player for a lost bet",
+              "Predicting who wins. VOLI's own games are free and points-only"
+            ],
+            [
+              "Buying and selling",
+              "Ticket resale, merchandise sales, fundraising and giveaways run without VOLI's permission",
+              "Saying where official tickets or team gear are sold"
+            ],
+            [
+              "Links",
+              "Malware, phishing, pirated streams, shortened links that hide where they go, anything behind a login that asks for personal details",
+              "News, official pages, posts from players, teams and leagues, legal streams"
+            ],
+            [
+              "Other people's work",
+              "Posting an article, photo or video as your own, or a full paywalled article",
+              "A short quote with a link to the source"
+            ],
+            [
+              "Off-topic",
+              "Politics, religion and arguments that have nothing to do with volleyball",
+              "Volleyball stories that touch on wider issues, discussed with respect"
+            ],
+            [
+              "Illegal content",
+              "Anything illegal, or that helps someone break the law",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Off-topic and duplicate posts are tidied up without counting against the member. Everything else in the table does count."
+        }
+      ]
+    },
+    {
+      "title": "Threads and polls",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Any signed-in member can start a thread or a poll about NCAA, MLV or LOVB. The limits below are enforced by the app."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "What",
+            "Limit"
+          ],
+          "rows": [
+            [
+              "New threads",
+              "3 in any 24 hours"
+            ],
+            [
+              "New polls",
+              "1 in any 24 hours"
+            ],
+            [
+              "Thread title",
+              "3 to 80 characters, checked by the same word filter as names"
+            ],
+            [
+              "Opening post",
+              "Up to 4,000 characters, with one GIF if you want"
+            ],
+            [
+              "Game threads",
+              "One per game, named after the game. If it already exists you are taken to it"
+            ],
+            [
+              "Poll question",
+              "3 to 120 characters"
+            ],
+            [
+              "Poll answers",
+              "2 to 10 different answers, up to 60 characters each"
+            ],
+            [
+              "Poll length",
+              "30 minutes to 1 week"
+            ],
+            [
+              "While muted",
+              "No new threads or polls until the mute ends"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "**Threads nobody answers.** A thread with no post from anyone but its starter after 14 days drops off the list. It still opens from a link and it earns no points. A poll stays listed if at least 5 other people voted in it."
+        },
+        {
+          "type": "text",
+          "text": "**Official polls.** VOLI runs these on a schedule, such as the weekly LOVB and MLV Fan Rankings. One ballot per account. You can change a ranking ballot until the poll closes, and ranking results stay hidden until then."
+        },
+        {
+          "type": "text",
+          "text": "How to use them well:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "**Look first.** If a thread on the topic exists, post there. Duplicates are removed.",
+            "**Say what it is.** The title describes the thread. No bait, no all capitals.",
+            "**Starting a thread does not make you its moderator.** You cannot remove other people's posts, and replies that disagree with you are allowed.",
+            "**Polls ask a real question about volleyball.** No polls about a person's looks, character or private life, no polls ranking members, no answers written to insult.",
+            "**Vote once, as yourself.** No second accounts, no scripts, nothing offered in return for a vote. Asking fellow fans to go and vote is fine."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Usernames, photos and profiles",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Your name and photo appear beside everything you post, so the same rules apply to them as to posts."
+        },
+        {
+          "type": "text",
+          "text": "**Names.** Usernames, fantasy team names, league names, thread titles and poll text are checked when you save them. The filter refuses slurs, strong swearing and sexual words, and it reads look-alike characters as the letters they stand for, so `$` for `s` or `0` for `o` does not get a word through. On top of the filter:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "No name that poses as a real player, coach, team, league, journalist, VOLI or VOLI staff.",
+            "No name aimed at a person, such as one mocking a member or a player.",
+            "No adverts, links or contact details in a name."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "**Photos.** Use a photo of yourself or an image you have the right to use."
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "No nudity or sexual content, violence, or hate symbols.",
+            "No photo of someone else presented as you.",
+            "No adverts or QR codes."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "**Your public profile.** Signed-in members can open your profile from your name or photo. It shows your username, photo, community points and where they came from, your favorite teams and your badges."
+        },
+        {
+          "type": "text",
+          "text": "**One account each.** One person, one account. Do not share, sell or trade an account. Opening a new account to get around a mute, a suspension or a closed account closes both."
+        },
+        {
+          "type": "text",
+          "text": "VOLI can reset a name or remove a photo that breaks these rules. You will be asked to choose another."
+        }
+      ]
+    },
+    {
+      "title": "Community points",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Community points show how much a member adds to the conversation. The number sits under your photo in threads and on your profile, with a breakdown of where it came from."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "What you do",
+            "Points",
+            "The detail"
+          ],
+          "rows": [
+            [
+              "Vote in an official poll",
+              "+3",
+              "Once per poll. Polls started by members earn voters nothing"
+            ],
+            [
+              "Post in a thread",
+              "+2",
+              "Every post, in any thread, including your fantasy league's chat. The opening post of your own thread does not count"
+            ],
+            [
+              "Someone reacts to your post",
+              "+1",
+              "One per person per post. Your own reactions do not count"
+            ],
+            [
+              "Someone gives your post a thumbs down",
+              "−1",
+              "The one reaction that takes a point away. One per person per post"
+            ],
+            [
+              "Start a thread or poll that takes off",
+              "+3",
+              "Earned when it has 5 posts from other people. Votes do not count toward the 5"
+            ],
+            [
+              "Start a thread nobody answers",
+              "0",
+              "After 14 days it drops off the list and can never earn the +3"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "How the total behaves:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "**It is counted fresh every time it is shown.** Nothing is banked. If a post is deleted or removed, its points and the reaction points on it go with it.",
+            "**It can go below zero.** A thumbs down takes a point away, so a total can drop under zero.",
+            "**Below zero, posting slows down.** While your total is under zero you can post once a day in public threads, and you cannot start a thread or a poll. Reacting and voting still work, and league chats are not limited. It lifts by itself once your total is back at zero.",
+            "**Some things never score.** Support chats, and the posts an official account makes in its own thread.",
+            "**Points are for recognition only.** They have no cash value, cannot be traded or transferred, and VOLI can change how they are counted."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "**Do not farm them.** Points are meant to follow real conversation. These get the posts removed, which removes the points, and count as a rule broken:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Filler posts: single words, lone emoji, one thought split across many posts.",
+            "Trading reactions, or asking for reactions, votes or replies in exchange for anything.",
+            "Starting threads or polls only to collect the +3, or replying to them from a second account.",
+            "Posting by script or bot."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "A member who keeps farming can be muted or suspended like anyone else who keeps breaking a rule."
+        }
+      ]
+    },
+    {
+      "title": "Removal reasons",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Every removal carries one of these reasons, in these words, so a member always knows which rule was involved. The last column is the category a member picks today when reporting."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Reason",
+            "What it covers",
+            "Report category today"
+          ],
+          "rows": [
+            [
+              "Harassment",
+              "Attacks on a member, pile-ons, following someone around, retaliation for a report",
+              "Harassment"
+            ],
+            [
+              "Hate",
+              "Slurs, or attacks on people for who they are",
+              "Harassment"
+            ],
+            [
+              "Threat or violence",
+              "Threats, wishing harm, encouraging self-harm",
+              "Harassment"
+            ],
+            [
+              "Sexual content",
+              "Explicit material, sexual comments about anyone",
+              "Inappropriate Content"
+            ],
+            [
+              "About a real person",
+              "A player's, coach's or official's body or private life, or an unsourced rumour stated as fact",
+              "Inappropriate Content"
+            ],
+            [
+              "Private information",
+              "Addresses, phone numbers, schedules, private messages",
+              "Harassment"
+            ],
+            [
+              "Impersonation",
+              "Posing as a real person, a team, a league or VOLI",
+              "Other"
+            ],
+            [
+              "Spam or promotion",
+              "Repeats, flooding, adverts, betting promotion, buying and selling",
+              "Spam"
+            ],
+            [
+              "Unsafe link",
+              "Malware, phishing, pirated streams, hidden destinations",
+              "Spam"
+            ],
+            [
+              "Cheating",
+              "Points farming, vote manipulation, second accounts, unfair play in a VOLI game",
+              "Cheating"
+            ],
+            [
+              "Language",
+              "Strong swearing, or respelling a word to dodge the filter",
+              "Vulgar"
+            ],
+            [
+              "Name or photo",
+              "A username, team name, league name, title or photo that breaks the rules",
+              "Inappropriate Content"
+            ],
+            [
+              "Copyright or illegal content",
+              "Someone else's work posted without the right to, or anything unlawful",
+              "Other"
+            ],
+            [
+              "Off-topic or duplicate",
+              "Not about volleyball, or already being discussed elsewhere. Does not count against the member",
+              "Other"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "These are never reasons for removal:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "An unpopular opinion about volleyball.",
+            "Criticism of VOLI, its games, its rankings or its moderators, made within the rules.",
+            "The number of reports a post received. Reports are read, not counted."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Two things look like removals and are not. A member can delete their own post at any time. A thread that nobody answers drops off the list after 14 days, as the Threads and polls section explains."
+        }
+      ]
+    },
+    {
+      "title": "What happens when a rule is broken",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "The response fits the violation and the member's history. Most cases end at the first or second step."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Step",
+            "What it means",
+            "Typical use"
+          ],
+          "rows": [
+            [
+              "Removal",
+              "The post, thread, poll, name or photo comes down, with its reason",
+              "Every violation"
+            ],
+            [
+              "Warning",
+              "A moderator tells the member which rule it was",
+              "A first or minor violation"
+            ],
+            [
+              "Mute",
+              "The member can read but not post in that thread, and cannot start threads or polls anywhere, for 5 minutes, 15 minutes, 1 hour, 6 hours, 24 hours or 7 days",
+              "A heated argument, spam, a repeat violation"
+            ],
+            [
+              "Suspension",
+              "The account cannot post, react, vote or start anything in the community for a set time",
+              "A serious violation, or repeats after a mute"
+            ],
+            [
+              "Account closure",
+              "Permanent. Deleted accounts cannot be restored",
+              "The list below, or repeats after a suspension"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Straight to account closure, with no earlier step:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Sexual content involving a minor.",
+            "A credible threat of violence.",
+            "Posting private information to get someone harassed.",
+            "Scams, fraud or malware.",
+            "Coming back on a new account during a suspension or after a closure."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "How decisions are made:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "**By people.** The word filter stars and refuses words on its own. Every removal, mute, suspension and closure is decided by a VOLI moderator, admin or founder.",
+            "**On what was posted.** Moderators look at the post, the thread around it and the member's history. They do not act on report counts or on who the member is.",
+            "**Staff follow these rules too.** A moderator who is part of an argument passes it to someone else.",
+            "**History fades.** A violation stops counting once the member has gone 90 days without another. Closures are not affected.",
+            "**Games are separate but connected.** Cheating in fantasy, Pick 'Em, the bracket, The Grid or trivia is handled under that game's rules and can count here as well. A closed account loses its teams and entries. Prize eligibility follows each contest's Official Rules.",
+            "**The law comes first.** VOLI reports child exploitation and credible threats to the authorities and keeps the content needed to do so."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Reporting and appeals",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Reporting is the quickest way to get something looked at, and it is private. The person reported is never told who reported them."
+        },
+        {
+          "type": "text",
+          "text": "To report a post, or a comment on a podcast episode:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Press and hold it.",
+            "Choose Report Message.",
+            "Pick the category that fits best: Spam, Harassment, Vulgar, Inappropriate Content, Cheating or Other.",
+            "Say what happened. One sentence is enough, and it is required."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "The report goes to VOLI's moderation team, who mark it pending, under review, then resolved or dismissed. VOLI aims to read every report within 24 hours."
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "**Report it, do not answer it.** Replying in kind can break the rules too.",
+            "**Names, photos and profiles.** These cannot be reported from the app yet. Email support@playvoli.com with the username and what you saw.",
+            "**Do not misuse reports.** Reporting something you know is fine, or organising mass reports, is a violation.",
+            "**Emergencies.** If someone is in immediate danger, contact local emergency services first. VOLI's moderators are not on duty around the clock.",
+            "**Copyright.** Send copyright complaints to the Copyright Agent named in the Terms of Use."
+          ]
+        },
+        {
+          "type": "text",
+          "text": "**Appeals.** Anyone who had something removed, or was muted, suspended or closed, can ask for a second look."
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Email support@playvoli.com from the address on the account within 30 days. Say which decision it was and why you think it was wrong.",
+            "Someone other than the person who made the decision reviews it, and replies within 7 days.",
+            "The decision stays in place while the appeal is open.",
+            "One appeal per decision. The answer is final.",
+            "If the appeal succeeds, the content is restored where that is possible and the violation is struck from the member's history."
+          ]
+        }
+      ]
+    }
+  ]
+}

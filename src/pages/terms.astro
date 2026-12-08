@@ -38,6 +38,7 @@ const subnav = {
   items: [
     { href: '/privacy', label: 'Privacy' },
     { href: '/terms', label: 'Terms', current: true },
+    { href: '/community-rules', label: 'Community rules' },
     { href: '/bracket/rules', label: 'Bracket rules' },
   ],
 };
@@ -76,7 +77,7 @@ const schema = [
     <Sheet color="lime" label="VOLI: The Volleyball Hub" title={['Terms', 'of use']} em="Terms" meta={meta} toc>
         <Fragment slot="lede">
             <p>The rules for using the VOLI app, this website and related services: who can use them, your account, fantasy rules, community conduct, your content and how disputes are settled.</p>
-            <p class="body">Read them with the <a class="link" href="/privacy">Privacy Policy</a>. The College Volleyball Bracket Challenge has its own <a class="link" href="/bracket/rules">Official Rules</a>.</p>
+            <p class="body">Read them with the <a class="link" href="/privacy">Privacy Policy</a> and the <a class="link" href="/community-rules">Community Rules</a>. The College Volleyball Bracket Challenge has its own <a class="link" href="/bracket/rules">Official Rules</a>.</p>
             <Stores />
         </Fragment>
         {doc ? (
@@ -88,6 +89,7 @@ const schema = [
 
     <GetApp color="blue" links={[
       { href: '/privacy', label: 'Privacy Policy' },
+      { href: '/community-rules', label: 'Community Rules' },
       { href: '/bracket/rules', label: 'Bracket rules' },
       { href: '/fantasy', label: 'Fantasy volleyball' },
       { href: '/about', label: 'About VOLI' },

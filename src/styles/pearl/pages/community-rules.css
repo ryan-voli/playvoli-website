@@ -1,0 +1,68 @@
+/* The Community Rules in Pearl (/community-rules): what only it needs.
+   Everything shared is in pearl/system.css and pearl/kit.css; the lines under
+   the title are set in pages/legal.css, as on /privacy and /terms. */
+
+/* ---------- The short version: seven ruled rows ---------------------------- */
+.prose ol.seven { list-style: none; padding: 0; margin: 0 0 1.4em; counter-reset: seven; }
+.seven li {
+  counter-increment: seven; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: var(--sp-3);
+  align-items: baseline; padding: 15px 0; border-top: 1px solid var(--line);
+}
+.prose .seven li + li { margin-top: 0; }
+.seven li:last-child { border-bottom: 1px solid var(--line); }
+.seven li::before {
+  content: counter(seven); grid-row: 1;
+  font: 400 34px/1 var(--f-display); color: var(--navy); font-variant-numeric: lining-nums;
+}
+.seven__t { grid-column: 2; margin: 0; font-weight: 600; font-size: 17px; line-height: 1.35; text-wrap: balance; }
+.seven__d { grid-column: 2; margin: 3px 0 0; color: var(--ink-2); line-height: 1.5; text-wrap: pretty; }
+.prose .seven p { margin-bottom: 0; }
+
+/* ---------- Tables of words ------------------------------------------------ */
+/* The kit's table is set for figures (right-aligned, one line). These hold
+   sentences: every cell reads from the left, from the top of its row. */
+.rules-tbl { font-size: 15px; line-height: 1.5; font-variant-numeric: normal; }
+.rules-tbl th, .rules-tbl td { text-align: left; vertical-align: top; text-wrap: pretty; }
+.rules-tbl tbody th { width: 24%; min-width: 9.5rem; font-weight: 600; }
+.rules-tbl--pair tbody th { width: 34%; }
+.rules-tbl--fig tbody th { width: 30%; }
+.rules-tbl td:empty::after { content: "\2014"; color: var(--ink-3); }
+.rules-tbl .fig { white-space: nowrap; }
+.rules-tbl td.fig { width: 1%; padding-right: 28px; font-family: var(--f-display); font-size: 24px; line-height: 1.1; }
+
+/* "Not allowed" and "Fine" columns carry a small mark beside the words. The
+   words stay in ink; the mark is the only colour. */
+.rules-tbl thead .no, .rules-tbl thead .ok { padding-left: 34px; background-repeat: no-repeat; background-position: 20px 50%; background-size: 8px 8px; }
+.rules-tbl .no { background-image: radial-gradient(circle, var(--err) 0 3.5px, transparent 4px); }
+.rules-tbl .ok { background-image: radial-gradient(circle, var(--lime-on-light) 0 3.5px, transparent 4px); }
+.rules-tbl tbody .no, .rules-tbl tbody .ok { background-image: none; }
+
+/* A phone has no room for three columns of sentences: each row becomes a
+   short block, its cells under their column's name. Two-column tables stay
+   tables. */
+@media (max-width: 760px) {
+  .rules-tbl--stack, .rules-tbl--stack tbody, .rules-tbl--stack tr, .rules-tbl--stack th, .rules-tbl--stack td { display: block; width: auto; }
+  .rules-tbl--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rules-tbl--stack tbody tr { padding: 16px 16px 18px; border-top: 1px solid var(--stroke); }
+  .rules-tbl--stack tbody tr:first-child { border-top: 0; }
+  .rules-tbl--stack tbody th, .rules-tbl--stack td { padding: 0; border: 0; min-width: 0; }
+  .rules-tbl--stack tbody th { width: auto; font-size: 16px; }
+  .rules-tbl--stack td { margin-top: 11px; }
+  .rules-tbl--stack td:empty { display: none; }
+  .rules-tbl--stack td::before {
+    content: attr(data-label); display: block; margin-bottom: 3px;
+    font: 500 11px/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
+  }
+  .rules-tbl--stack td.no::before, .rules-tbl--stack td.ok::before { padding-left: 14px; background-repeat: no-repeat; background-position: 0 50%; background-size: 8px 8px; }
+  .rules-tbl--stack td.no::before { background-image: radial-gradient(circle, var(--err) 0 3.5px, transparent 4px); }
+  .rules-tbl--stack td.ok::before { background-image: radial-gradient(circle, var(--lime-on-light) 0 3.5px, transparent 4px); }
+  .rules-tbl--stack td.fig { padding-right: 0; }
+  .rules-tbl--pair tbody th { width: 40%; min-width: 0; }
+
+  /* The points table: the figure sits at the end of its row's name and the
+     detail runs under both, so neither needs its column's name. */
+  .rules-tbl--fig.rules-tbl--stack tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline; }
+  .rules-tbl--fig.rules-tbl--stack td::before { content: none; }
+  .rules-tbl--fig.rules-tbl--stack td.fig { grid-column: 2; grid-row: 1; margin-top: 0; font-size: 26px; }
+  .rules-tbl--fig.rules-tbl--stack td:last-child { grid-column: 1 / -1; margin-top: 6px; color: var(--ink-2); }
+}
