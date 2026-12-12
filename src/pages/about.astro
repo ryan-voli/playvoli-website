@@ -65,7 +65,7 @@ const FIGURES = [
   { value: '45', text: 'The Volleyball Encyclopedia has all 45 NCAA champions.' },
   { value: '13', text: 'VOLI carries 13 volleyball podcasts to stream or download.' },
   { value: '900+', text: 'The podcasts in VOLI have more than 900 episodes, with your place saved across devices.' },
-  { value: '20', text: 'VOLI gathers volleyball news from 20 outlets, with each story linked to its source.' },
+  { value: '21', text: 'VOLI gathers volleyball news from 21 outlets, with each story linked to its source.' },
 ].map((f) => {
   // Designer has no tilde: a leading "~" is set in the text face.
   const pre = f.value.startsWith('~') ? '~' : '';
@@ -98,8 +98,12 @@ const ROADMAP = [
     detail: "A free bracket game for the NCAA Division I women's volleyball tournament: pick the winner of all 63 matches and follow a live leaderboard, against everyone or in a group with your friends.",
   },
   {
-    iso: '2027-01', when: 'January 2027', what: 'LOVB fantasy launch', tag: 'Next',
-    detail: "LOVB joins VOLI's fantasy game, so managers can run teams in both pro leagues. VOLI has carried LOVB stats, schedules and player profiles from the start: fantasy is the piece still to come.",
+    iso: '2026-12', when: 'December 2026', what: 'LOVB fantasy launch', tag: 'Done', href: '/fantasy',
+    detail: "LOVB joined VOLI's fantasy game for the 2027 season, so managers can run teams in both pro leagues. VOLI has carried LOVB stats, schedules and player profiles from the start: fantasy was the last piece.",
+  },
+  {
+    iso: '2027', when: '2027', what: 'Expand coverage', tag: 'Next',
+    detail: 'The next step is to bring more volleyball into VOLI.',
   },
 ];
 

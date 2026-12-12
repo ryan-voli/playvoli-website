@@ -2,7 +2,7 @@
 // the footer groups and the social links. The menu and the footer read from
 // here, so a page is added, renamed or removed in one place.
 
-export type Section = 'home' | 'fantasy' | 'bracket' | 'rankings' | 'about';
+export type Section = 'home' | 'fantasy' | 'pickem' | 'grid' | 'bracket' | 'community' | 'ask' | 'rankings' | 'about';
 
 export interface MainPage {
   section: Exclude<Section, 'home'>;
@@ -10,10 +10,15 @@ export interface MainPage {
   label: string;
 }
 
-/** Row 1, in order. Four links is what fits beside the logo at 320px wide. */
+/** Row 1, in order, fantasy first. On a computer they sit in a row beside the
+ *  logo; at 860px and under they are a stacked list behind the menu button. */
 export const MAIN_PAGES: MainPage[] = [
   { section: 'fantasy', href: '/fantasy', label: 'Fantasy' },
+  { section: 'pickem', href: '/pickem', label: "Pick 'Em" },
+  { section: 'grid', href: '/grid', label: 'The Grid' },
   { section: 'bracket', href: '/bracket', label: 'Bracket' }, // seasonal: delete this line to take Bracket out of the top row
+  { section: 'community', href: '/community', label: 'Community' },
+  { section: 'ask', href: '/ask', label: 'Ask VOLI' },
   { section: 'rankings', href: '/rankings', label: 'Top 100' },
   { section: 'about', href: '/about', label: 'About' },
 ];
@@ -68,6 +73,7 @@ export const HOME_MENU: SectionMenu = {
   base: '/',
   sections: [
     { id: 'fantasy', label: 'Fantasy' },
+    { id: 'play', label: 'Play' },
     { id: 'live', label: 'Live games' },
     { id: 'stats', label: 'Stats' },
     { id: 'rankings', label: 'Rankings' },
@@ -93,23 +99,28 @@ export interface FooterGroup {
 
 export const FOOTER_GROUPS: FooterGroup[] = [
   {
-    title: 'VOLI',
+    // What the app does, each with its own page. Fantasy stays first.
+    title: 'In the app',
     links: [
       { href: '/fantasy', label: 'Fantasy' },
+      { href: '/pickem', label: "Pick 'Em" },
+      { href: '/grid', label: 'The Grid' },
       { href: '/bracket', label: 'Bracket Challenge' },
+      { href: '/community', label: 'Community' },
+      { href: '/ask', label: 'Ask VOLI' },
       { href: '/rankings', label: 'VOLI Top 100' },
+    ],
+  },
+  {
+    title: 'VOLI',
+    links: [
+      { href: '/', label: 'VOLI App' },
+      { href: '/discordbot', label: 'Discord Bot' },
       { href: '/methods', label: 'How the numbers work' },
       { href: '/about', label: 'About' },
       { href: '/about#faq', label: 'FAQ' },
       { href: '/about#whats-next', label: "What's next" },
       { href: '/about#contact', label: 'Contact' },
-    ],
-  },
-  {
-    title: 'Products',
-    links: [
-      { href: '/', label: 'VOLI App' },
-      { href: '/discordbot', label: 'Discord Bot' },
       { href: '/dailygrid', label: 'Daily Grid', hidden: true },
       { href: '/redditdailygrid', label: 'Reddit Daily Grid', hidden: true },
     ],

@@ -1,0 +1,173 @@
+---
+// The Grid: VOLI's volleyball trivia game. What a grid is, how to play, what
+// the rows and columns can be, and when a new one comes out. Every rule and
+// date comes from lib/grid-facts (the app's own guide, app 2.0.0).
+//
+// The grid drawn on this page is the SHAPE of one, in type: its heads are the
+// kinds of category, not a real grid, so no answer is ever given away here.
+import Pearl from '../layouts/Pearl.astro';
+import '../styles/pearl/pages/features.css';
+import Badge from '../components/pearl/kit/Badge.astro';
+import Band from '../components/pearl/kit/Band.astro';
+import Btn from '../components/pearl/kit/Btn.astro';
+import Cell from '../components/pearl/kit/Cell.astro';
+import Cols from '../components/pearl/kit/Cols.astro';
+import Copy from '../components/pearl/kit/Copy.astro';
+import Dates from '../components/pearl/kit/Dates.astro';
+import Faq from '../components/pearl/kit/Faq.astro';
+import GetApp from '../components/pearl/kit/GetApp.astro';
+import LinkList from '../components/pearl/kit/LinkList.astro';
+import Minis from '../components/pearl/kit/Minis.astro';
+import PageHero from '../components/pearl/kit/PageHero.astro';
+import Phone from '../components/pearl/kit/Phone.astro';
+import Rows from '../components/pearl/kit/Rows.astro';
+import Split from '../components/pearl/kit/Split.astro';
+import Stack from '../components/pearl/kit/Stack.astro';
+import Steps from '../components/pearl/kit/Steps.astro';
+import Stores from '../components/pearl/kit/Stores.astro';
+import { SCREENS } from '../lib/screens';
+import { featureSchema } from '../lib/feature-schema';
+import { GRID, GRID_CATEGORIES, GRID_DATES, GRID_EXAMPLE, GRID_FAQS, GRID_STEPS, GRID_WEEK } from '../lib/grid-facts';
+
+const TITLE = 'Volleyball Trivia Grid Game: The Grid, Free to Play | VOLI';
+const DESCRIPTION =
+  `The Grid is a free volleyball trivia game in the VOLI app: nine squares, nine guesses, a new grid every ${GRID.days}. Back ${GRID.returns}.`;
+
+const subnav = {
+  label: 'The Grid',
+  items: [
+    { href: '#how', label: 'How to play', short: 'How' },
+    { href: '#categories', label: 'Categories' },
+    { href: '#schedule', label: 'Schedule' },
+    { href: '#after', label: 'Scores' },
+    { href: '#faq', label: 'FAQ' },
+  ],
+};
+
+const SCORE = [
+  { value: '+1', label: 'point for each right square' },
+  { value: '9', label: 'points for a perfect grid' },
+];
+
+const AFTER = [
+  { title: 'See every answer', meta: `Once your ${GRID.guesses} guesses are used, tap any square to see every player who would have been right.` },
+  { title: 'Share your grid', meta: 'Send your result to friends and compare scores.' },
+  { title: 'Go back to past grids', meta: 'Past grids stay on the page under the board. Review your answers, or finish one you left incomplete.' },
+];
+
+const MORE = [
+  { href: '/pickem', label: "Pick 'Em: MLV and LOVB picks" },
+  { href: '/fantasy', label: 'Fantasy volleyball' },
+  { href: '/ask', label: 'Ask VOLI: look up any player' },
+  { href: '/community', label: 'Community and Fan Rankings' },
+];
+
+const schema = featureSchema({
+  url: GRID.url,
+  name: 'The Grid: volleyball trivia on VOLI',
+  description: DESCRIPTION,
+  about: 'Volleyball trivia grid game',
+  crumb: 'The Grid',
+  faqs: GRID_FAQS,
+});
+---
+
+<Pearl title={TITLE} description={DESCRIPTION} section="grid" subnav={subnav} schema={schema}>
+    <link rel="preload" as="image" href={SCREENS.grid.src} type="image/webp" fetchpriority="high" slot="head" />
+
+    <PageHero label="Volleyball trivia on VOLI" lines={[['Nine squares.'], ['Nine guesses.']]}>
+        <p class="lede">The Grid is a free volleyball trivia game in the VOLI app. Each grid is three rows by three columns: fill every square with a player who fits both its row and its column. A new grid opens every {GRID.days}, starting {GRID.returns}.</p>
+        <Stores />
+        <Stack slot="art" ratio="100/104">
+            <Phone screen="grid" plain x={27} xm={22} y={0} w={46} wm={56} r={3.75} z={2} priority />
+            <Badge value={`${GRID.guesses}`} label="guesses for nine squares" x={2} xm={0} y={46} ym={48} z={3} />
+            <Badge value="3" label="new grids every week" x={60} xm={52} y={66} ym={70} z={3} />
+        </Stack>
+    </PageHero>
+
+    <Band id="how" lines={[{ text: 'How to play', size: 'sm' }]} ptPhone={12}>
+        <Steps items={GRID_STEPS} />
+    </Band>
+
+    <Band id="categories" title="Rows and columns" sub="are categories" em="categories">
+        <Cols ratio="46:50">
+            <Copy>
+                <p class="lede">Every row and every column has a category at its head. A square is where one row meets one column, and its answer has to fit both.</p>
+                <p class="body">A category can be any of these:</p>
+                <Rows class="ft-rows" stack items={GRID_CATEGORIES} />
+            </Copy>
+            <div class="ft-side">
+                <figure>
+                    <div class="ft-grid" role="img" aria-label={`The shape of a grid: columns ${GRID_EXAMPLE.cols.join(', ')}; rows ${GRID_EXAMPLE.rows.join(', ')}; nine empty squares.`}>
+                        <span></span>
+                        {GRID_EXAMPLE.cols.map((c) => <span class="ft-grid__head">{c}</span>)}
+                        {GRID_EXAMPLE.rows.map((r) => (
+                          <Fragment>
+                              <span class="ft-grid__head ft-grid__head--row">{r}</span>
+                              <span class="ft-grid__sq">?</span>
+                              <span class="ft-grid__sq">?</span>
+                              <span class="ft-grid__sq">?</span>
+                          </Fragment>
+                        ))}
+                    </div>
+                    <figcaption class="small ft-grid-cap">The shape of a grid. Three categories across, three down, and one player for each of the nine squares. Real grids name the team, the mark and the round.</figcaption>
+                </figure>
+                <h3 class="h3 ft-sub">Nine guesses, no more</h3>
+                <p class="body">You have {GRID.guesses} guesses for the whole grid, one a square if every answer is right. Miss, and you can try that square again, but the new try comes out of the same nine, so another square goes without.</p>
+            </div>
+        </Cols>
+    </Band>
+
+    <Band id="schedule" kicker="A new grid" title="three days a week" em="three days">
+        <Cols ratio="48:42" gap={6}>
+            <Copy>
+                <p class="lede">From {GRID.returns}, a new grid opens every {GRID.days}.</p>
+                <div class="ft-week" aria-hidden="true">
+                    {GRID_WEEK.map((d) => <span class:list={[{ 'is-on': d.on }]}>{d.day}</span>)}
+                </div>
+                <p class="ft-week-cap">New grid days</p>
+                <p class="body">Each grid stays open for {GRID.openDays} days, so there is no rush: start one on the day it opens and finish it at the weekend, or catch up on all three at once.</p>
+                <p class="body">The first season of The Grid ran every day and ended with grid {GRID.played2026} in May 2026. The 2027 season starts a fresh season leaderboard.</p>
+            </Copy>
+            <div class="ft-side">
+                <h3 class="h3">The calendar</h3>
+                <Dates items={GRID_DATES} />
+            </div>
+        </Cols>
+    </Band>
+
+    <Split>
+        <Cell id="after" title="Scores" sub="and leaderboards">
+            <p class="lede">Every right square is a point, and every grid has a leaderboard.</p>
+            <p class="body">There are two leaderboards: one for each grid, and one for the season that adds your grids up. The season leaderboard starts fresh each year.</p>
+            <Minis items={SCORE} />
+        </Cell>
+        <Cell id="finished" title="When you finish">
+            <p class="lede">The grid keeps giving after your last guess.</p>
+            <Rows class="ft-rows" items={AFTER} />
+        </Cell>
+    </Split>
+
+    <Band id="faq" title="Questions" sub="about The Grid" em="The Grid">
+        <Faq items={GRID_FAQS} fold={false}>
+            <Btn slot="more" href="/about#faq">All questions about VOLI</Btn>
+        </Faq>
+    </Band>
+
+    <Band id="more" kicker="Stuck on a" title="square?">
+        <Cols ratio="46:42" gap={6} align="center">
+            <Copy>
+                <p class="lede">Everything you need to get better at The Grid is in the same app.</p>
+                <p class="body">VOLI carries rosters, career stats and awards for NCAA <span class="nb">Division I</span> women's volleyball, MLV and LOVB. Look a player up with <a class="link" href="/ask">Ask VOLI</a> after a grid locks, and you will know the answer next time.</p>
+            </Copy>
+            <LinkList label="More in VOLI" items={MORE} />
+        </Cols>
+    </Band>
+
+    <GetApp links={[
+      { href: '/', label: 'Everything in VOLI' },
+      { href: '/pickem', label: "Pick 'Em" },
+      { href: '/fantasy', label: 'Fantasy volleyball' },
+      { href: '/community', label: 'Community' },
+    ]} />
+</Pearl>

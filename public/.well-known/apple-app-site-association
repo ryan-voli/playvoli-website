@@ -9,6 +9,7 @@
           "/game/*",
           "/league/*",
           "/bracket",
+          "/pickem",
           "/oauth-callback"
         ]
       }

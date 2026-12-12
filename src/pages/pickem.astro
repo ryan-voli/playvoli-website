@@ -1,0 +1,320 @@
+---
+// Pick 'Em: VOLI's pick 'em game for the two U.S. pro leagues. What it is,
+// how a match scores, the rules, groups and the season. Every rule and number
+// comes from lib/pickem-facts (the app's own guide and rules, app 2.0.0).
+//
+// This address is also the game's invite link: the app shares
+// playvoli.com/pickem, and playvoli.com/pickem?g=CODE for a group. On a phone
+// with VOLI installed the button opens the app (voli://pickem); anywhere else
+// the page shows the code and the way to get the app.
+import Pearl from '../layouts/Pearl.astro';
+import '../styles/pearl/pages/features.css';
+import Badge from '../components/pearl/kit/Badge.astro';
+import Band from '../components/pearl/kit/Band.astro';
+import Btn from '../components/pearl/kit/Btn.astro';
+import Cell from '../components/pearl/kit/Cell.astro';
+import Cols from '../components/pearl/kit/Cols.astro';
+import Copy from '../components/pearl/kit/Copy.astro';
+import DataTable from '../components/pearl/kit/DataTable.astro';
+import Dates from '../components/pearl/kit/Dates.astro';
+import Faq from '../components/pearl/kit/Faq.astro';
+import GetApp from '../components/pearl/kit/GetApp.astro';
+import LinkList from '../components/pearl/kit/LinkList.astro';
+import Minis from '../components/pearl/kit/Minis.astro';
+import PageHero from '../components/pearl/kit/PageHero.astro';
+import Phone from '../components/pearl/kit/Phone.astro';
+import Rows from '../components/pearl/kit/Rows.astro';
+import Split from '../components/pearl/kit/Split.astro';
+import Stack from '../components/pearl/kit/Stack.astro';
+import Steps from '../components/pearl/kit/Steps.astro';
+import Stores from '../components/pearl/kit/Stores.astro';
+import { INDEPENDENCE } from '../lib/site';
+import { SCREENS } from '../lib/screens';
+import { featureSchema } from '../lib/feature-schema';
+import { PICKEM, PICKEM_DATES, PICKEM_EXAMPLE, PICKEM_FAQS, PICKEM_RULES, PICKEM_STEPS } from '../lib/pickem-facts';
+
+const TITLE = "Volleyball Pick 'Em: Free MLV and LOVB Picks Game | VOLI";
+const DESCRIPTION =
+  `Pick the winner and the set count of every MLV and LOVB match of the ${PICKEM.season} season. Free in the VOLI app on iPhone and Android, with leaderboards and groups.`;
+
+const subnav = {
+  label: "Pick 'Em",
+  items: [
+    { href: '#how', label: 'How it works', short: 'How' },
+    { href: '#scoring', label: 'Scoring' },
+    { href: '#rules', label: 'Rules' },
+    { href: '#groups', label: 'Groups' },
+    { href: '#season', label: 'Season' },
+    { href: '#faq', label: 'FAQ' },
+  ],
+};
+
+const GROUP_FACTS = [
+  { value: `${PICKEM.codeLength}`, label: "characters in a group's code" },
+  { value: `${PICKEM.maxGroups}`, label: 'groups you can be in at once' },
+];
+
+const GROUP_STEPS = [
+  { title: 'Start one', meta: `On the Pick 'Em page, tap New Group and give it a name. It gets a ${PICKEM.codeLength}-character code.` },
+  { title: 'Invite your friends', meta: "Share the group's invite link or its code. A friend with VOLI installed goes from the link straight to the group." },
+  { title: 'Or join one', meta: 'Tap Join a Group and enter a code you were sent.' },
+];
+
+const BOARDS = [
+  { value: 'Season', label: 'every match of both leagues' },
+  { value: 'MLV', label: 'Major League Volleyball matches only' },
+  { value: 'LOVB', label: 'LOVB matches only' },
+  { value: 'Groups', label: 'one for each group you join' },
+];
+
+const MORE = [
+  { href: '/fantasy', label: 'Fantasy volleyball' },
+  { href: '/grid', label: 'The Grid: volleyball trivia' },
+  { href: '/community', label: 'Community and Fan Rankings' },
+  { href: '/bracket', label: 'College Volleyball Bracket Challenge' },
+];
+
+const popupText = "Pick 'Em is in the free VOLI app. Get VOLI from the App Store or Google Play, then open this link again.";
+
+const schema = featureSchema({
+  url: PICKEM.url,
+  name: "VOLI Pick 'Em",
+  description: DESCRIPTION,
+  about: "Pick 'em game for Major League Volleyball and LOVB",
+  crumb: "Pick 'Em",
+  faqs: PICKEM_FAQS,
+});
+---
+
+<Pearl title={TITLE} description={DESCRIPTION} section="pickem" subnav={subnav} schema={schema}>
+    <link rel="preload" as="image" href={SCREENS.pickem.src} type="image/webp" fetchpriority="high" slot="head" />
+
+    <PageHero label="Volleyball pick 'em on VOLI" lines={[['Call every', 'match.'], ['Win the', 'season.']]}>
+        {/* A group invite (?g=CODE): shown by the script, never by default. */}
+        <div class="ft-group" id="group-code" hidden>
+            <span class="ft-group__label">Group code</span>
+            <span class="ft-group__value" id="group-code-value"></span>
+            <span class="ft-group__hint">If VOLI doesn't open on its own, enter this under Pick 'Em &rarr; Join a Group in the app.</span>
+        </div>
+
+        <p class="lede">Pick 'Em is a free game in the VOLI app for the {PICKEM.season} MLV and LOVB seasons. For every match, pick who wins and whether it goes 3, 4 or 5 sets. A right winner is 1 point and the right set count is 1 more, on leaderboards for the season, each league and every group you join.</p>
+
+        <div class="ft-actions">
+            {/* A phone opens the app. A computer has no app to open: its button goes to the QR code. */}
+            <Btn href="voli://pickem" id="open-btn" class="ft-open" variant="primary" size="lg" data-popup={popupText}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v16h-6M3 12h12M10 7l5 5-5 5"/></svg>
+                Open Pick 'Em
+            </Btn>
+            <Btn href="#get" id="get-btn" class="ft-get" variant="primary" size="lg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7 10.5l5 5 5-5M5 20h14"/></svg>
+                Get the app to play
+            </Btn>
+            <Stores class="store-buttons" />
+        </div>
+
+        <Stack slot="art" ratio="100/104">
+            <Phone screen="pickem" plain x={27} xm={22} y={0} w={46} wm={56} r={-3.75} z={2} priority />
+            <Badge value="2" label="points to win on every match" x={2} xm={0} y={46} ym={48} z={3} />
+            <Badge value={`${PICKEM.matches}`} label={`matches on the ${PICKEM.season} schedule`} x={58} xm={50} y={66} ym={70} z={3} />
+        </Stack>
+    </PageHero>
+
+    <Band id="how" lines={[{ text: 'How it works', size: 'sm' }]} ptPhone={12}>
+        <Steps items={PICKEM_STEPS} />
+    </Band>
+
+    <Band id="scoring" title="Scoring" sub="in two calls" em="two calls">
+        <Cols ratio="46:50">
+            <Copy>
+                <p class="lede">Every match asks for two calls, and each one is worth a point.</p>
+                <ol class="ft-rules">
+                    <li><strong>The winner: 1 point.</strong> Pick the team that wins the match.</li>
+                    <li><strong>The set count: 1 more.</strong> Say whether the match goes 3, 4 or 5 sets. It only counts when your winner is right.</li>
+                    <li><strong>Miss the winner, score nothing.</strong> Whatever you said for the sets, a wrong winner is 0 for that match.</li>
+                </ol>
+                <p class="body">So one match pays 0, 1 or {PICKEM.maxPoints} points. A match with no pick scores nothing, and a cancelled match scores nothing for anyone.</p>
+                <figure class="ft-fig">
+                    <div class="ft-pick">
+                        <div class="ft-pick__teams">
+                            <span class="ft-pick__team">LOVB Nebraska</span>
+                            <span class="ft-pick__team ft-pick__team--on">LOVB Austin <span class="ft-pick__tag">Picked</span></span>
+                        </div>
+                        <div class="ft-pick__sets" aria-label="Sets: 4 picked">
+                            <span>3</span>
+                            <span class="is-on">4</span>
+                            <span>5</span>
+                        </div>
+                        <div class="ft-pick__when">
+                            <span>LOVB</span>
+                            <span>Dec 16</span>
+                            <strong>8:00 PM ET</strong>
+                        </div>
+                    </div>
+                    <figcaption class="small ft-pick-cap">An example pick on the season's first match, LOVB Nebraska at LOVB Austin: a winner, and 4 sets.</figcaption>
+                </figure>
+            </Copy>
+            <div class="ft-side">
+                <DataTable
+                  caption="One match that ended 3 sets to 1, and what three picks scored"
+                  min="21rem"
+                  cols={['Your pick', { label: 'Result', class: 'l' }, { label: 'Points', class: 'fig' }]}
+                  rows={PICKEM_EXAMPLE.map((e) => [e.pick, e.result, e.points])}
+                />
+                <h3 class="h3 ft-sub">Four leaderboards</h3>
+                <Minis items={BOARDS} />
+                <p class="small ft-note">Each leaderboard shows points and how often a player has been right. Picks themselves are never shown.</p>
+            </div>
+        </Cols>
+    </Band>
+
+    <Split>
+        <Cell id="rules" title="The rules">
+            <p class="lede">Six rules cover the whole game.</p>
+            <Rows class="ft-rows" items={PICKEM_RULES} />
+        </Cell>
+        <Cell id="groups" title="Groups" sub="for your friends">
+            <p class="lede">Make a group and play the season against the people you know.</p>
+            <Rows class="ft-rows" items={GROUP_STEPS} />
+            <p class="body">A group can be any size and has its own leaderboard. Groups take new members until the season ends, and joining late is fine: the points you already have come with you.</p>
+            <Minis items={GROUP_FACTS} />
+        </Cell>
+    </Split>
+
+    <Band id="season" kicker={`The ${PICKEM.season}`} title="season">
+        <Cols ratio="48:42" gap={6}>
+            <Copy>
+                <p class="lede">Every MLV and LOVB match of the {PICKEM.season} season is in Pick 'Em: {PICKEM.matchesLovb} LOVB and {PICKEM.matchesMlv} MLV regular-season matches, {PICKEM.matches} in all.</p>
+                <p class="body">All-star matches, playoffs and championships join the list as the leagues announce them. A match opens for picks {PICKEM.openDays} days before it starts, so there is always a week of volleyball to call.</p>
+                <p class="body">Pick 'Em covers the two U.S. pro leagues. For the college game, the <a class="link" href="/bracket">College Volleyball Bracket Challenge</a> runs each December, and <a class="link" href="/fantasy">fantasy volleyball</a> runs all season for college and pro.</p>
+            </Copy>
+            <div class="ft-side">
+                <h3 class="h3">When the matches are played</h3>
+                <Dates items={PICKEM_DATES} />
+                <p class="small ft-note">{INDEPENDENCE}</p>
+            </div>
+        </Cols>
+    </Band>
+
+    <Band id="faq" title="Questions" sub="about Pick 'Em" em="Pick 'Em">
+        <Faq items={PICKEM_FAQS} fold={false}>
+            <Btn slot="more" href="/about#faq">All questions about VOLI</Btn>
+        </Faq>
+    </Band>
+
+    <Band id="more" kicker="More to" title="play">
+        <Cols ratio="46:42" gap={6} align="center">
+            <Copy>
+                <p class="lede">Pick 'Em is one of the games in VOLI, and all of them are free.</p>
+                <p class="body">Run a fantasy team under a salary cap, fill in The Grid three times a week, rank the pro teams in the weekly Fan Rankings, and follow every match live while you wait for your picks to come in.</p>
+            </Copy>
+            <LinkList label="More in VOLI" items={MORE} />
+        </Cols>
+    </Band>
+
+    <GetApp links={[
+      { href: '/', label: 'Everything in VOLI' },
+      { href: '/fantasy', label: 'Fantasy volleyball' },
+      { href: '/grid', label: 'The Grid' },
+      { href: '/community', label: 'Community' },
+    ]} />
+
+    <script is:inline slot="scripts">
+        // The layout's gtag('config') already counts the page view.
+        function ftTrack(category, label) {
+            try { gtag('event', 'click', { 'event_category': category, 'event_label': label, 'lander': 'pickem' }); } catch (e) {}
+        }
+
+        // A group invite: /pickem?g=CODE. The app opens straight to the group
+        // from the link; this page is the fallback, so it carries the code
+        // into the voli:// link and shows it for anyone who installs first.
+        var groupCode = (function () {
+            var raw = new URLSearchParams(window.location.search).get('g') || '';
+            raw = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+            return raw.length >= 4 && raw.length <= 10 ? raw : '';
+        })();
+        var deepLink = groupCode ? 'voli://pickem?g=' + groupCode : 'voli://pickem';
+
+        (function () {
+            if (!groupCode) return;
+            var btn = document.getElementById('open-btn');
+            if (btn) btn.setAttribute('href', deepLink);
+            var block = document.getElementById('group-code');
+            var code = document.getElementById('group-code-value');
+            if (block && code) {
+                code.textContent = groupCode;
+                block.hidden = false;
+            }
+            try { gtag('event', 'pickem_group_invite', { 'lander': 'pickem' }); } catch (e) {}
+        })();
+
+        function showGetApp() {
+            if (document.querySelector('.ft-dlg')) return;
+            var opener = document.activeElement;
+            var openBtn = document.getElementById('open-btn');
+            var text = (openBtn && openBtn.getAttribute('data-popup')) || '';
+            var overlay = document.createElement('div');
+            overlay.className = 'ft-dlg';
+            var box = document.createElement('div');
+            box.className = 'ft-dlg__box';
+            box.setAttribute('role', 'dialog');
+            box.setAttribute('aria-modal', 'true');
+            box.setAttribute('aria-labelledby', 'ft-dlg-title');
+            box.setAttribute('aria-describedby', 'ft-dlg-text');
+            var h = document.createElement('h2');
+            h.id = 'ft-dlg-title';
+            h.textContent = 'Get VOLI to play';
+            var p = document.createElement('p');
+            p.id = 'ft-dlg-text';
+            p.textContent = text;
+            if (groupCode) {
+                p.appendChild(document.createTextNode(' Then join your friends with group code '));
+                var strong = document.createElement('strong');
+                strong.textContent = groupCode;
+                p.appendChild(strong);
+                p.appendChild(document.createTextNode('.'));
+            }
+            var closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'btn';
+            closeBtn.textContent = 'Got it';
+            box.appendChild(h); box.appendChild(p); box.appendChild(closeBtn);
+            overlay.appendChild(box);
+            document.body.appendChild(overlay);
+
+            function close() {
+                document.removeEventListener('keydown', onKey);
+                if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+                if (opener && opener.focus) opener.focus();
+            }
+            // Escape closes it; Tab stays on its one control.
+            function onKey(e) {
+                if (e.key === 'Escape') close();
+                else if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); }
+            }
+            overlay.addEventListener('click', function (e) { if (e.target === overlay || e.target === closeBtn) close(); });
+            document.addEventListener('keydown', onKey);
+            closeBtn.focus();
+
+            setTimeout(function () {
+                var stores = document.querySelector('.store-buttons');
+                if (stores) {
+                    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    stores.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+                }
+            }, 300);
+        }
+
+        (function () {
+            var open = document.getElementById('open-btn');
+            if (open) open.addEventListener('click', function (event) {
+                event.preventDefault();
+                window.location.href = deepLink;
+                // Still here two seconds later: the app is not installed.
+                setTimeout(function () { if (!document.hidden) showGetApp(); }, 2000);
+                ftTrack('pickem_open', groupCode ? 'group_invite' : 'page');
+            });
+            var get = document.getElementById('get-btn');
+            if (get) get.addEventListener('click', function () { ftTrack('download', 'qr'); });
+        })();
+    </script>
+</Pearl>

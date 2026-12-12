@@ -1,0 +1,148 @@
+---
+// Ask VOLI: the search in the VOLI app. What it is, how to open it, what you
+// can ask, real answers, and what it will not do. Every fact comes from
+// lib/ask-facts; every picture is the real search in app 2.0.0, typed into on
+// 12 Dec 2026.
+//
+// The page never says how the search is built, only what it does: the site
+// makes no claims about the technology behind VOLI.
+import Pearl from '../layouts/Pearl.astro';
+import '../styles/pearl/pages/features.css';
+import Badge from '../components/pearl/kit/Badge.astro';
+import Band from '../components/pearl/kit/Band.astro';
+import Btn from '../components/pearl/kit/Btn.astro';
+import Cols from '../components/pearl/kit/Cols.astro';
+import Copy from '../components/pearl/kit/Copy.astro';
+import Faq from '../components/pearl/kit/Faq.astro';
+import GetApp from '../components/pearl/kit/GetApp.astro';
+import LinkList from '../components/pearl/kit/LinkList.astro';
+import PageHero from '../components/pearl/kit/PageHero.astro';
+import Phone from '../components/pearl/kit/Phone.astro';
+import Rows from '../components/pearl/kit/Rows.astro';
+import Stack from '../components/pearl/kit/Stack.astro';
+import Steps from '../components/pearl/kit/Steps.astro';
+import Stores from '../components/pearl/kit/Stores.astro';
+import { SCREENS } from '../lib/screens';
+import { featureSchema } from '../lib/feature-schema';
+import { ASK, ASK_FAQS, ASK_GROUPS, ASK_LIMITS, ASK_SHOWN, ASK_STEPS } from '../lib/ask-facts';
+
+const TITLE = 'Ask VOLI: Search Volleyball Stats, Scores and Rankings';
+const DESCRIPTION =
+  'Ask VOLI is the search in the VOLI app. Type a question about college or pro volleyball and get the answer first: stats, records, scores, rankings and more.';
+
+const subnav = {
+  label: 'Ask VOLI',
+  items: [
+    { href: '#how', label: 'How it works', short: 'How' },
+    { href: '#ask', label: 'What to ask', short: 'Ask' },
+    { href: '#answers', label: 'Answers' },
+    { href: '#limits', label: 'Limits' },
+    { href: '#faq', label: 'FAQ' },
+  ],
+};
+
+const MORE = [
+  { href: '/rankings', label: 'The VOLI Top 100' },
+  { href: '/fantasy', label: 'Fantasy volleyball' },
+  { href: '/pickem', label: "Pick 'Em: MLV and LOVB picks" },
+  { href: '/grid', label: 'The Grid: volleyball trivia' },
+];
+
+const schema = featureSchema({
+  url: ASK.url,
+  name: 'Ask VOLI: the search in the VOLI app',
+  description: DESCRIPTION,
+  about: 'Search for volleyball stats, scores, schedules and rankings',
+  crumb: 'Ask VOLI',
+  faqs: ASK_FAQS,
+});
+---
+
+<Pearl title={TITLE} description={DESCRIPTION} section="ask" subnav={subnav} schema={schema}>
+    <link rel="preload" as="image" href={SCREENS.askLeaders.src} type="image/webp" fetchpriority="high" slot="head" />
+
+    <PageHero label="Volleyball search on VOLI" lines={[['Ask a', 'question.'], ['Get the', 'answer.']]}>
+        <p class="lede">Ask VOLI is the search in the VOLI app. Type a name, a few words or a whole question about NCAA <span class="nb">Division I</span> women's volleyball, MLV or LOVB, and the answer comes first: a stat with its national rank, a record, tonight's matches, a head-to-head, or VOLI's chance to win.</p>
+        <Stores />
+        <Stack slot="art" ratio="100/108">
+            <Phone screen="askLeaders" plain x={4} xm={2} y={0} w={44} wm={46} r={-3.75} z={2} priority />
+            <Phone screen="askPredict" plain x={52} y={10} w={44} wm={46} r={7.5} eager />
+            <Badge value="130+" label="kinds of question it answers" x={30} xm={22} y={78} ym={78} z={3} />
+        </Stack>
+    </PageHero>
+
+    <Band id="how" lines={[{ text: 'How it works', size: 'sm' }]} ptPhone={12}>
+        <Steps items={ASK_STEPS} />
+    </Band>
+
+    <Band id="ask" title="What you can ask" em="ask">
+        <p class="lede">More than 130 kinds of question, each one typed into the real search and checked by hand. These are the subjects, with questions that work today.</p>
+        <div class="ft-asks">
+            {ASK_GROUPS.map((g, i) => (
+              <article class:list={['card', 'ft-ask', { 'ft-ask--wide': i === ASK_GROUPS.length - 1 && ASK_GROUPS.length % 2 === 1 }]} id={`ask-${g.id}`}>
+                  <h3 class="h3">{g.title}</h3>
+                  <p>{g.text}</p>
+                  <ul aria-label={`Questions about ${g.title.toLowerCase()}`}>
+                      {g.asks.map((a) => <li>{a}</li>)}
+                  </ul>
+              </article>
+            ))}
+        </div>
+    </Band>
+
+    <Band id="answers" title="Real answers" sub="from the real app" em="answers">
+        <Cols ratio="44:50" align="center">
+            <Copy>
+                <p class="lede">Every screen on this page is the search in the VOLI app, answering a question typed on December 12, 2026.</p>
+                <ul class="ft-shown">
+                    {ASK_SHOWN.map((s) => (
+                      <li>
+                          <span class="ft-q">{s.ask}</span>
+                          <p>{s.got}</p>
+                      </li>
+                    ))}
+                </ul>
+            </Copy>
+            <Stack ratio="100/108" class="ft-phones">
+                <Phone screen="askCompare" plain x={2} y={0} w={44} r={-3} z={2} />
+                <Phone screen="askLeft" plain x={54} y={8} w={44} r={4} />
+            </Stack>
+        </Cols>
+    </Band>
+
+    <Band id="limits" title="What it will not do" em="not">
+        <Cols ratio="48:44" flip align="center">
+            <Copy>
+                <p class="lede">A search is only useful if you can trust it, so Ask VOLI is strict about what it says.</p>
+                <Rows class="ft-rows" items={ASK_LIMITS} />
+            </Copy>
+            <Stack ratio="100/108" class="ft-phones">
+                <Phone screen="ask" plain x={2} y={0} w={44} r={-3} z={2} />
+                <Phone screen="askPoll" plain x={54} y={8} w={44} r={4} />
+            </Stack>
+        </Cols>
+    </Band>
+
+    <Band id="faq" title="Questions" sub="about Ask VOLI" em="Ask VOLI">
+        <Faq items={ASK_FAQS} fold={false}>
+            <Btn slot="more" href="/about#faq">All questions about VOLI</Btn>
+        </Faq>
+    </Band>
+
+    <Band id="more" kicker="The answers come from" title="VOLI">
+        <Cols ratio="46:42" gap={6} align="center">
+            <Copy>
+                <p class="lede">Ask VOLI searches what the rest of the app already holds.</p>
+                <p class="body">Live scores and box scores, every NCAA <span class="nb">Division I</span>, MLV and LOVB team and player, the <a class="link" href="/rankings">VOLI Top 100</a> every Monday, the Volleyball Encyclopedia, and volleyball news and podcasts in one feed. Search is the short way in to all of it.</p>
+            </Copy>
+            <LinkList label="More in VOLI" items={MORE} />
+        </Cols>
+    </Band>
+
+    <GetApp links={[
+      { href: '/', label: 'Everything in VOLI' },
+      { href: '/rankings', label: 'VOLI Top 100' },
+      { href: '/fantasy', label: 'Fantasy volleyball' },
+      { href: '/community', label: 'Community' },
+    ]} />
+</Pearl>

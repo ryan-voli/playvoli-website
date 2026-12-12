@@ -17,19 +17,31 @@
 // rotations are MLV and LOVB only.
 //   18,458 honors back to 1979; 3,019 AVCA All-America selections since 1981;
 //     668 AVCA Coaches Polls since 1982
-//   13 active podcasts, 949 episodes; 20 news outlets, 1,875 stories (DB, 27 Nov 2026)
+//   13 active podcasts, 949 episodes (DB, 27 Nov 2026)
+//   21 news outlets, 2,079 published stories (DB, 12 Dec 2026; The Rotation joined on 10 Dec)
+//
+// App 2.0.0 (December 2026) added Pick 'Em, the Community's threads, polls and
+// points, and the search this site calls Ask VOLI; The Grid returns in January
+// 2027; LOVB fantasy is live for the 2027 season. Each has its own page and
+// its own facts file (pickem-facts, community-facts, ask-facts, grid-facts).
+// The iPhone widgets and the Live Activity are stated from the app's own
+// widget descriptions. Android has neither: say "on iPhone".
 
 // The bracket's own facts (its file imports only a type from here, so no cycle).
 import { BRACKET } from './bracket-facts';
+import { GRID } from './grid-facts';
+import { PICKEM } from './pickem-facts';
 
 export const FACTS_AS_OF = 'October 2026';
+/** When the list of what the app does was last brought up to date (app 2.0.0). */
+export const FEATURES_AS_OF = 'December 2026';
 
 export const FACTS = [
   { value: '18,700+', label: 'college and pro matches since 2023' },
   { value: '500k+', label: 'NCAA player box-score lines' },
   { value: '99.8%', label: 'of Division I matches since 2023 with a box score' },
   { value: '18,000+', label: 'honors in the Volleyball Encyclopedia, back to 1979' },
-  { value: '13 & 20', label: 'podcasts, and news outlets in one feed' },
+  { value: '13 & 21', label: 'podcasts, and news outlets in one feed' },
 ];
 
 export const STORE = {
@@ -47,17 +59,37 @@ export const FAQS: Faq[] = [
   {
     id: 'what',
     q: 'What can I do with VOLI?',
-    a: "Play fantasy volleyball with your friends, and follow college and pro volleyball live, with scores and box scores, and play-by-play for MLV and LOVB matches. Look up any team or player, see the VOLI Top 100 each Monday, and explore the Volleyball Encyclopedia, with more than 18,000 honors back to 1979. VOLI also brings together volleyball news from 20 outlets and 13 volleyball podcasts, and has a chat room for every match. It's free on iPhone and Android.",
+    a: "Play fantasy volleyball with your friends, call every pro match in Pick 'Em, and follow college and pro volleyball live, with scores and box scores, and play-by-play for MLV and LOVB matches. Look up any team or player, or type a question into the search. See the VOLI Top 100 each Monday, and explore the Volleyball Encyclopedia, with more than 18,000 honors back to 1979. VOLI also brings together volleyball news from 21 outlets and 13 volleyball podcasts, and has threads and polls for NCAA, MLV and LOVB fans. It's free on iPhone and Android.",
   },
   {
     id: 'fantasy',
     q: 'Does VOLI have fantasy volleyball?',
-    a: 'Yes. Build a team from real college or pro players and play the season against your friends in a public or private league. Leagues use a salary cap and multi-round contracts, and the NCAA season runs in ten rounds, Wednesday to Sunday. Volleyball podcasts run their own public leagues on VOLI. Fantasy is optional: everything else in VOLI works without it.',
+    a: "Yes, for NCAA Division I women's volleyball, MLV and LOVB. Build a team from real college or pro players and play the season against your friends in a public or private league. Leagues use a salary cap and multi-round contracts, and the NCAA season runs in ten rounds, Wednesday to Sunday. Volleyball podcasts run their own public leagues on VOLI. Fantasy is optional: everything else in VOLI works without it.",
   },
   {
     id: 'bracket',
     q: 'Does VOLI have a bracket challenge for the NCAA volleyball tournament?',
     a: `Yes. The College Volleyball Bracket Challenge is a free bracket game in the VOLI app for the NCAA Division I women's volleyball tournament. You pick the winner of all 63 matches, follow a live leaderboard, and can play against your friends in a group. In 2026 brackets locked on December 3 with ${BRACKET.brackets} brackets in, and one $500 cash prize goes to the top eligible bracket under the Official Rules. How it works is at playvoli.com/bracket and the Official Rules are at playvoli.com/bracket/rules.`,
+  },
+  {
+    id: 'pickem',
+    q: "Does VOLI have a pick 'em game for pro volleyball?",
+    a: `Yes. Pick 'Em is a free game in the VOLI app for the ${PICKEM.season} MLV and LOVB seasons. For every match you pick the winner and whether it goes 3, 4 or 5 sets: a right winner is 1 point and the right set count is 1 more. There are leaderboards for the season, for each league and for groups of friends. How it works is at playvoli.com/pickem.`,
+  },
+  {
+    id: 'grid',
+    q: 'Does VOLI have a volleyball trivia game?',
+    a: `Yes. The Grid is a free volleyball trivia game in the VOLI app: a three-by-three grid where each square takes a player who fits both its row and its column, with ${GRID.guesses} guesses for the ${GRID.squares} squares. It returns on ${GRID.returns}, with a new grid every ${GRID.days}. How to play is at playvoli.com/grid.`,
+  },
+  {
+    id: 'community',
+    q: 'Can I talk with other volleyball fans in VOLI?',
+    a: 'Yes. The Community has an official thread for NCAA, MLV and LOVB, threads and polls that members start, threads for single matches, and a private thread for every fantasy league. Fans rank the pro teams each week in the MLV and LOVB Fan Rankings, and posting and voting earn community points. More is at playvoli.com/community, and the rules are at playvoli.com/community-rules.',
+  },
+  {
+    id: 'search',
+    q: 'Can I search VOLI by asking a question?',
+    a: 'Yes. Shake your phone or tap search on the Hub, then type a name, a few words or a whole question, such as "who leads the Big Ten in kills" or "is Nebraska playing tonight". The answer comes first: a stat with its national rank, a record, a schedule, a head-to-head or a comparison of two teams or players. What you can ask is at playvoli.com/ask.',
   },
   {
     id: 'box-scores',
@@ -82,7 +114,12 @@ export const FAQS: Faq[] = [
   {
     id: 'news',
     q: 'Does VOLI have volleyball news and podcasts?',
-    a: 'Yes. VOLI gathers volleyball news from 20 outlets, from league and conference sites to independent writers, with each story linked to its source. It also carries 13 volleyball podcasts with more than 900 episodes to stream or download, with your place saved across devices.',
+    a: 'Yes. VOLI gathers volleyball news from 21 outlets, from league and conference sites to independent writers, with each story linked to its source. It also carries 13 volleyball podcasts with more than 900 episodes to stream or download, with your place saved across devices.',
+  },
+  {
+    id: 'widgets',
+    q: 'Does VOLI have widgets or Live Activities?',
+    a: "On iPhone, yes. A Live Activity keeps a live match's score on your lock screen and in the Dynamic Island. The Next Game widget shows your favorite teams' next game on the lock screen or the Home Screen, counts down to it and turns to LIVE at first serve. The Latest News widget puts the newest volleyball stories on your Home Screen, your favorite teams first.",
   },
   {
     id: 'leagues',
@@ -125,19 +162,23 @@ export const APP_SCHEMA = {
   operatingSystem: 'iOS, Android',
   applicationCategory: 'SportsApplication',
   description:
-    "VOLI is a free volleyball app for iPhone and Android, with no ads, for NCAA Division I women's volleyball, Major League Volleyball and LOVB: fantasy volleyball leagues, live scores and box scores, play-by-play for pro matches, team and player stats, the weekly VOLI Top 100 and match win chances, the Volleyball Encyclopedia of honors back to 1979, and volleyball news and podcasts in one feed.",
+    "VOLI is a free volleyball app for iPhone and Android, with no ads, for NCAA Division I women's volleyball, Major League Volleyball and LOVB: fantasy volleyball leagues, Pick 'Em for every pro match, live scores and box scores, play-by-play for pro matches, team and player stats, a search that answers questions, the weekly VOLI Top 100 and match win chances, the Volleyball Encyclopedia of honors back to 1979, fan threads and polls, and volleyball news and podcasts in one feed.",
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   publisher: { '@id': 'https://playvoli.com/#organization' },
   downloadUrl: [STORE.ios, STORE.android],
   featureList: [
-    "Fantasy volleyball leagues for NCAA Division I women's volleyball and MLV (LOVB joins in January 2027), with a salary cap and multi-round contracts; public leagues run by volleyball podcasts, and private leagues",
+    "Fantasy volleyball leagues for NCAA Division I women's volleyball, MLV and LOVB, with a salary cap and multi-round contracts; public leagues run by volleyball podcasts, and private leagues",
+    "Pick 'Em: pick the winner and the set count of every MLV and LOVB match, with leaderboards for the season, each league and groups of friends",
     "The College Volleyball Bracket Challenge: a free bracket game for the NCAA Division I women's volleyball tournament, with a live leaderboard and friend groups",
-    'Live scores and box scores for college and pro matches with a lead chart for each set, and play-by-play with the rotation on court for MLV and LOVB matches; Live Activities on iPhone',
+    'The Grid: a volleyball trivia game of nine squares and nine guesses, with a new grid every Monday, Wednesday and Friday from January 2027',
+    'Live scores and box scores for college and pro matches with a lead chart for each set, and play-by-play with the rotation on court for MLV and LOVB matches',
+    'On iPhone: Live Activities on the lock screen and in the Dynamic Island, Next Game widgets for the lock screen and Home Screen, and a Latest News widget',
     "Box scores for 99.8% of completed Division I women's matches since 2023, more than 500,000 NCAA player lines, and set-by-set stats for all 445 MLV and LOVB matches",
+    'Search that answers questions: type a name or a question and get the stat, record, schedule, head-to-head or comparison first',
     "The VOLI Top 100, VOLI's own Division I ranking from match results and strength of schedule, published each Monday, plus each college match's chance to win before first serve and after every set",
     'The Volleyball Encyclopedia: 18,000+ honors back to 1979, including 3,000+ AVCA All-America selections, the AVCA Coaches Poll since 1982 and all 45 NCAA champions',
-    'Volleyball news from 20 outlets and 13 volleyball podcasts with 900+ episodes in one feed',
-    'A chat room for every match, rooms for NCAA, MLV and LOVB fans, a private chat for each fantasy league, and AMAs with volleyball creators',
+    'Volleyball news from 21 outlets and 13 volleyball podcasts with 900+ episodes in one feed',
+    'Community: official NCAA, MLV and LOVB threads, member threads and polls, game threads, a private thread for each fantasy league, weekly MLV and LOVB Fan Rankings, community points, and AMAs with volleyball creators',
     "EVOLLVE's college volleyball analytics: team ratings, player impact numbers and match predictions",
   ],
 };
@@ -194,6 +235,7 @@ export const NEWS_OUTLETS = [
   'Big Ten Conference', 'ACC', 'LOVB', '900 Square Feet', 'Big 12 Conference', 'Big West',
   'Mountain West', 'Minute Volley', 'Big East', 'Cornfed Volleyball', 'EVOLLVE',
   'West Coast Conference', 'American Athletic Conference', 'VolleyMind', 'Elvis Thrill',
+  'The Rotation',
 ];
 
 export const PODCASTS = [

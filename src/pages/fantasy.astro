@@ -35,7 +35,7 @@ import { SCREENS } from '../lib/screens';
 const PAGE_URL = `${SITE_URL}/fantasy`;
 const TITLE = 'Fantasy Volleyball: Free Leagues for College and Pro | VOLI';
 const DESCRIPTION =
-  "Free fantasy volleyball in the VOLI app for NCAA Division I women's volleyball and MLV, with LOVB from January 2027: a salary cap, contracts, public and private leagues. iPhone and Android.";
+  "Free fantasy volleyball on VOLI for NCAA Division I women's volleyball, MLV and LOVB: a salary cap, contracts, public and private leagues. iPhone and Android.";
 
 const subnav = {
   label: 'Fantasy volleyball',
@@ -119,7 +119,7 @@ const LEAGUES = [
 const COMPETITIONS = [
   { iso: '2026-01', when: 'January 2026', what: 'Major League Volleyball', detail: 'Fantasy since the 2026 MLV season.' },
   { iso: '2026-08', when: 'August 2026', what: "NCAA Division I women's volleyball", detail: 'Ten rounds a season, tuned for the college game.' },
-  { iso: '2027-01', when: 'January 2027', what: 'LOVB', detail: 'The second pro league in VOLI fantasy, so you can run teams in both.', tag: 'Next' },
+  { iso: '2026-12', when: 'December 2026', what: 'LOVB', detail: 'The second pro league in VOLI fantasy, from the 2027 season, so you can run teams in both.', tag: 'New' },
 ];
 
 // The questions this page answers, and marks up as its FAQ. The first is the
@@ -134,7 +134,7 @@ const questions: FaqItem[] = [
   {
     id: 'fantasy-leagues',
     q: 'Which leagues can I play fantasy volleyball for?',
-    a: "NCAA Division I women's volleyball and Major League Volleyball (MLV), and LOVB from the 2027 season, starting in January 2027.",
+    a: "NCAA Division I women's volleyball, Major League Volleyball (MLV) and LOVB. LOVB fantasy is new for the 2027 season.",
   },
   {
     id: 'fantasy-scoring',
@@ -182,7 +182,7 @@ const schema = [
       label="Fantasy volleyball on VOLI"
       lines={[{ text: ['Sign real', 'players.'], hollow: true }, ['Beat your', 'friends.']]}
     >
-        <p class="lede">Fantasy volleyball on VOLI is a free game: build a team of real college or pro players under a salary cap and score points from their real matches. Play NCAA <span class="nb">Division I</span> women's volleyball or MLV, and LOVB from January 2027, in a public league run by a volleyball podcast or a private one with your friends.</p>
+        <p class="lede">Fantasy volleyball on VOLI is a free game: build a team of real college or pro players under a salary cap and score points from their real matches. Play NCAA <span class="nb">Division I</span> women's volleyball, MLV or LOVB, in a public league run by a volleyball podcast or a private one with your friends.</p>
         <Stores />
         <Stack slot="art" ratio="100/104">
             <Phone screen="fantasy" x={4} xm={2} y={0} w={44} wm={46} r={-3.75} z={2} priority />

@@ -10,6 +10,10 @@ const SITE = 'https://playvoli.com';
 const PAGES: { path: string; priority: string; changefreq: string }[] = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/fantasy', priority: '0.9', changefreq: 'weekly' },
+  { path: '/pickem', priority: '0.8', changefreq: 'weekly' },
+  { path: '/grid', priority: '0.7', changefreq: 'weekly' },
+  { path: '/community', priority: '0.7', changefreq: 'weekly' },
+  { path: '/ask', priority: '0.7', changefreq: 'monthly' },
   { path: '/bracket', priority: '0.9', changefreq: 'daily' },
   { path: '/bracket/rules', priority: '0.3', changefreq: 'monthly' },
   { path: '/rankings', priority: '0.8', changefreq: 'weekly' },

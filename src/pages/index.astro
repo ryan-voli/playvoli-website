@@ -1,7 +1,8 @@
 ---
 // The home page: the app, feature by feature, with the way to get it first
-// and last. Every number and sentence comes from lib/voli-facts and
-// lib/bracket-facts; every phone is a current capture from lib/screens.
+// and last. Every number and sentence comes from lib/voli-facts and the
+// feature facts files (bracket, pickem, grid); every phone is a capture from
+// lib/screens.
 // VOLI light system (Pearl).
 import Pearl from '../layouts/Pearl.astro';
 import Faq from '../components/pearl/Faq.astro';
@@ -12,11 +13,14 @@ import Phone from '../components/pearl/Phone.astro';
 import Pop from '../components/pearl/Pop.astro';
 import Stores from '../components/pearl/Stores.astro';
 import { APP_SCHEMA, FACTS, FACTS_AS_OF, FAQS, NEWS_OUTLETS, PODCASTS, FAN_QUOTES, faqSchema } from '../lib/voli-facts';
+import { BRACKET } from '../lib/bracket-facts';
+import { GRID } from '../lib/grid-facts';
+import { PICKEM } from '../lib/pickem-facts';
 import { HOME_MENU, INDEPENDENCE, SITE_URL, sectionMenu } from '../lib/site';
 import { SCREENS } from '../lib/screens';
 
 // The questions this page answers in full, and marks up as its FAQ.
-const questions = ['what', 'box-scores', 'play-by-play', 'history', 'news', 'free'].map((id) => FAQS.find((f) => f.id === id)!);
+const questions = ['what', 'pickem', 'box-scores', 'play-by-play', 'search', 'history', 'news', 'widgets', 'free'].map((id) => FAQS.find((f) => f.id === id)!);
 const schema = [APP_SCHEMA, faqSchema(questions, `${SITE_URL}/`)];
 
 // A figure's unit (+, %, &) in italic navy; the digits stay ink.
@@ -48,7 +52,7 @@ const LEAGUES = [
                     <span class="kicker">VOLI: The Volleyball Hub <span aria-hidden="true">·</span> Free volleyball app for iPhone and Android</span>
                     <span class="display">You asked. We <em>built it.</em></span>
                 </h1>
-                <p class="lede">Fantasy volleyball, live games, stats, rankings and volleyball history for NCAA <span class="nb">Division I</span> women's volleyball, MLV and LOVB, with volleyball news and podcasts in one feed. Free on iPhone and Android.</p>
+                <p class="lede">Fantasy volleyball, Pick 'Em, live games, stats, rankings and volleyball history for NCAA <span class="nb">Division I</span> women's volleyball, MLV and LOVB, with volleyball news and podcasts in one feed. Free on iPhone and Android.</p>
                 <Stores />
                 <p class="hero__proof"><span class="dot dot--ncaa"></span>NCAA <span class="dot dot--mlv"></span>MLV <span class="dot dot--lovb"></span>LOVB</p>
             </div>
@@ -81,7 +85,7 @@ const LEAGUES = [
                 <span class="kicker">Fantasy</span>
                 <h2 class="h2" id="fantasy-h">Fantasy <em>leagues</em></h2>
                 <p class="lede">Build a team from real college and pro players and play the season against your friends.</p>
-                <p class="body">Leagues use a salary cap and multi-round contracts, for NCAA <span class="nb">Division I</span> women's volleyball and MLV, with LOVB joining in January 2027. The NCAA season runs in ten rounds, Wednesday to Sunday. Join a public league run by a volleyball podcast, or start a private one.</p>
+                <p class="body">Leagues use a salary cap and multi-round contracts, for NCAA <span class="nb">Division I</span> women's volleyball, MLV and LOVB. The NCAA season runs in ten rounds, Wednesday to Sunday. Join a public league run by a volleyball podcast, or start a private one.</p>
                 <div class="minis">
                     <div class="stat"><span class="stat__n">10</span><span class="stat__l">college rounds, Wednesday to Sunday</span></div>
                 </div>
@@ -95,13 +99,41 @@ const LEAGUES = [
         </div>
     </section>
 
+    {/* The other games in the app. Each has its own page. */}
+    <section class="sec" id="play" aria-labelledby="play-h">
+        <div class="wrap">
+            <Head title="More to *play*" kicker="Games" id="play-h" />
+            <div class="grid3 home-play">
+                <article class="card card--big copy">
+                    <span class="kicker">Pick 'Em</span>
+                    <h3 class="h3">Call every pro match</h3>
+                    <p class="body">Pick the winner and the set count of every MLV and LOVB match of the {PICKEM.season} season. A point for each one you get right, with leaderboards and groups for your friends.</p>
+                    <div class="actions"><a class="btn btn--secondary" href="/pickem">Pick 'Em on VOLI</a></div>
+                </article>
+                <article class="card card--big copy">
+                    <span class="kicker">The Grid</span>
+                    <h3 class="h3">Volleyball trivia, three days a week</h3>
+                    <p class="body">Nine squares and nine guesses: name a player who fits both the row and the column. A new grid every {GRID.days}, from {GRID.returns}.</p>
+                    <div class="actions"><a class="btn btn--secondary" href="/grid">The Grid on VOLI</a></div>
+                </article>
+                <article class="card card--big copy">
+                    <span class="kicker">Each December</span>
+                    <h3 class="h3">{BRACKET.name}</h3>
+                    <p class="body">A free bracket game for the NCAA <span class="nb">Division I</span> women's volleyball tournament: pick all {BRACKET.matches} matches and follow a live leaderboard, against everyone or in a group.</p>
+                    <div class="actions"><a class="btn btn--secondary" href="/bracket">The Bracket Challenge</a></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <section class="sec" id="live" aria-labelledby="live-h">
         <div class="wrap split split--flip">
             <div class="copy">
                 <span class="kicker"><span class="dot dot--live"></span>Live games</span>
                 <h2 class="h2" id="live-h">Every match, <em>live</em></h2>
                 <p class="lede">Scores and box scores for college and pro matches as they happen, with a lead chart for each set, and play-by-play with the rotation on court for MLV and LOVB matches.</p>
-                <p class="body">On iPhone, keep the score on your lock screen with Live Activities.</p>
+                <h3 class="h3" id="widgets" style="margin-top:12px">Live Activities and widgets on iPhone</h3>
+                <p class="body">A Live Activity keeps a live match's score on your lock screen and in the Dynamic Island. The Next Game widget shows your favorite teams' next game on the lock screen or the Home Screen, counts down to it and turns to LIVE at first serve. The Latest News widget puts the newest volleyball stories on your Home Screen.</p>
                 <div class="minis">
                     <div class="stat"><span class="stat__n">445</span><span class="stat__l">MLV and LOVB matches with play-by-play</span></div>
                 </div>
@@ -129,6 +161,27 @@ const LEAGUES = [
                 <Phone screen="playerStats" x={2} y={0} w={44} />
                 <Phone screen="teamAnalytics" x={54} y={9} w={44} />
                 <Pop cut="card-stats" x={12} y={66} w={72} z={3} xm={8} wm={80} />
+            </div>
+        </div>
+    </section>
+
+    <section class="sec" id="ask" aria-labelledby="ask-h">
+        <div class="wrap split split--flip">
+            <div class="copy">
+                <span class="kicker">Search</span>
+                <h2 class="h2" id="ask-h">Ask a <em>question</em></h2>
+                <p class="lede">Shake your phone, or tap search on the Hub, and type what you want to know. The answer comes first: a stat with its national rank, a record, tonight's matches, a head-to-head.</p>
+                <ul class="chips" aria-label="Questions you can ask">
+                    <li>who leads the big ten in kills</li>
+                    <li>is nebraska playing tonight</li>
+                    <li>compare nebraska and texas</li>
+                    <li>top 25</li>
+                </ul>
+                <div class="actions"><a class="btn btn--secondary" href="/ask">Ask VOLI</a></div>
+            </div>
+            <div class="stage" style="--ratio:100/108">
+                <Phone screen="askLeaders" class="phone--plain" x={2} y={0} w={44} />
+                <Phone screen="askTeam" class="phone--plain" x={54} y={9} w={44} />
             </div>
         </div>
     </section>
@@ -164,7 +217,7 @@ const LEAGUES = [
             <div class="copy">
                 <span class="kicker">News and podcasts</span>
                 <h2 class="h2" id="news-h">News and <em>podcasts</em></h2>
-                <p class="lede">Volleyball news from 20 outlets, from league, conference and team sites to independent writers: more than 1,800 stories so far, each linked to its source.</p>
+                <p class="lede">Volleyball news from {NEWS_OUTLETS.length} outlets, from league, conference and team sites to independent writers: more than 2,000 stories so far, each linked to its source.</p>
                 <p class="body">And 13 volleyball podcasts with more than 900 episodes to stream or download, with your place saved across devices.</p>
                 <h3 class="h3" style="margin-top:12px">Where the news comes from</h3>
                 <ul class="chips">{NEWS_OUTLETS.map((o) => <li>{o}</li>)}</ul>
@@ -188,16 +241,17 @@ const LEAGUES = [
         <div class="wrap grid2">
             <article class="card card--big copy" id="community" aria-labelledby="community-h">
                 <span class="kicker">Community</span>
-                <h2 class="h2" id="community-h">A room for <em>every match</em></h2>
-                <p class="lede">A chat room for every match, rooms for NCAA, MLV and LOVB fans, and a private chat for each fantasy league.</p>
-                <p class="body">Partner podcasts host AMAs with players and creators right in the app.</p>
-                <Pop cut="float-chat" class="card__pop" />
-                <ul class="chips" aria-label="Chat rooms in VOLI">
-                    <li><span class="dot dot--ncaa"></span> NCAA fan room</li>
-                    <li><span class="dot dot--mlv"></span> MLV fan room</li>
-                    <li><span class="dot dot--lovb"></span> LOVB fan room</li>
+                <h2 class="h2" id="community-h">Threads, polls and <em>Fan Rankings</em></h2>
+                <p class="lede">A thread each for NCAA, MLV and LOVB, threads and polls that fans start, a thread for any match, and a private one for each fantasy league.</p>
+                <p class="body">Rank the pro teams every Monday in the MLV and LOVB Fan Rankings, and earn community points for posting and voting. Partner podcasts host AMAs with players and creators right in the app.</p>
+                <ul class="chips" aria-label="In the VOLI Community">
+                    <li><span class="dot dot--ncaa"></span> NCAA thread</li>
+                    <li><span class="dot dot--mlv"></span> MLV thread</li>
+                    <li><span class="dot dot--lovb"></span> LOVB thread</li>
+                    <li>Weekly Fan Rankings</li>
                     <li>AMA sessions with players and creators</li>
                 </ul>
+                <div class="actions"><a class="btn btn--secondary" href="/community">The VOLI Community</a></div>
             </article>
             <article class="card card--big copy" id="evollve" aria-labelledby="evollve-h">
                 <span class="kicker"><span class="dot dot--evollve"></span>Analytics by EVOLLVE</span>
@@ -241,6 +295,10 @@ const LEAGUES = [
 
     <GetApp links={[
       { href: '/fantasy', label: 'Fantasy volleyball' },
+      { href: '/pickem', label: "Pick 'Em" },
+      { href: '/grid', label: 'The Grid' },
+      { href: '/community', label: 'Community' },
+      { href: '/ask', label: 'Ask VOLI' },
       { href: '/rankings', label: 'VOLI Top 100' },
       { href: '/methods', label: "How VOLI's numbers work" },
       { href: '/about#faq', label: 'Questions about VOLI' },
@@ -250,6 +308,9 @@ const LEAGUES = [
 
 <style>
     .card__pop { width: min(100%, 440px); margin-block: 8px; }
+    .home-play { margin-top: var(--sp-5); }
+    .home-play .card { display: flex; flex-direction: column; }
+    .home-play .actions { margin-top: auto; padding-top: 8px; }
     .leagues .league { display: flex; align-items: center; gap: 12px; color: var(--ink); }
     .leagues .league:hover { text-decoration: none; background: #fff; }
     .leagues .meta { margin-left: auto; font-size: 14px; }

@@ -126,6 +126,71 @@ export const SCREENS = {
     alt: "VOLI app share image editor for a final score, Oregon at Penn State on October 24, 2026: Penn State won 3 sets to 1, with set scores and a side-by-side team stat comparison",
     captured: '2026-10-29',
   },
+  // App 2.0.0 (December 2026), captured on an Android phone: 780 x 1736, and
+  // drawn without the island (Phone's `plain`).
+  ask: {
+    src: '/images/screens/ask.webp',
+    width: 780,
+    height: 1736,
+    alt: "VOLI app search before typing: a field that says search or ask a question, recent questions, suggestions such as most kills this season and games tonight, shortcuts to The Grid, Pick 'Em and Fantasy, and the Player of the Week",
+    captured: '2026-12-12',
+  },
+  askLeaders: {
+    src: '/images/screens/askLeaders.webp',
+    width: 780,
+    height: 1736,
+    alt: "VOLI app search answering who leads the Big Ten in kills: Penn State's Kennedy Martin with 514 kills in 2026 at 4.99 per set, Wisconsin as the top team with 1,602, and the next four players",
+    captured: '2026-12-12',
+  },
+  askPredict: {
+    src: '/images/screens/askPredict.webp',
+    width: 780,
+    height: 1736,
+    alt: "VOLI app search answering who will win Nebraska against Penn State on December 13: VOLI gives Nebraska a 92% chance, with a 3-0 win the most likely score, and Nebraska leads the series 5-2 since 2023",
+    captured: '2026-12-12',
+  },
+  askCompare: {
+    src: '/images/screens/askCompare.webp',
+    width: 780,
+    height: 1736,
+    alt: "VOLI app search comparing Nebraska and Penn State in 2026, per set: records of 34-0 and 26-6, kills, hitting efficiency, digs, blocks, assists, aces and points side by side, and their next meeting",
+    captured: '2026-12-12',
+  },
+  askLeft: {
+    src: '/images/screens/askLeft.webp',
+    width: 780,
+    height: 1736,
+    alt: "VOLI app search answering who is left: 8 of the 64 teams in the 2026 NCAA Tournament, Kentucky, Nebraska, Penn State, Wisconsin, Florida, Pitt, Louisville and SMU, each with its regional final on December 13",
+    captured: '2026-12-12',
+  },
+  askTeam: {
+    src: '/images/screens/askTeam.webp',
+    width: 780,
+    height: 1736,
+    alt: "VOLI app search for Nebraska: a 34-0 record in 2026, first in the AVCA poll and in the VOLI Top 100, conference, home and away records, and the next match against Penn State with each team's chance to win",
+    captured: '2026-12-12',
+  },
+  askPoll: {
+    src: '/images/screens/askPoll.webp',
+    width: 780,
+    height: 1736,
+    alt: "VOLI app search answering top 25: the AVCA Coaches Poll of November 30, 2026, week 14, led by Nebraska, Pitt, Louisville, Kentucky and SMU, with each team's record and movement",
+    captured: '2026-12-12',
+  },
+  pickem: {
+    src: '/images/screens/pickem.webp',
+    width: 780,
+    height: 1736,
+    alt: "VOLI app Pick 'Em page for the 2027 MLV and LOVB seasons: pick the winner and the set count of every pro match, all season long, a point for each one you get right, with a button to sign in and play",
+    captured: '2026-12-12',
+  },
+  grid: {
+    src: '/images/screens/grid.webp',
+    width: 780,
+    height: 1736,
+    alt: "VOLI app page for The Grid, a volleyball trivia game: a new grid every Monday, Wednesday and Friday, nine squares, nine guesses and 7 days to finish each one, with a button to sign in and play",
+    captured: '2026-12-12',
+  },
 } as const satisfies Record<string, Screen>;
 
 export type ScreenKey = keyof typeof SCREENS;

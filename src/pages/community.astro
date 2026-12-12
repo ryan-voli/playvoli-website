@@ -1,0 +1,188 @@
+---
+// The VOLI Community: threads, polls, the weekly Fan Rankings, community
+// points and profiles. Every limit and every point value is read out of the
+// Community Rules themselves (lib/community-facts → lib/community-rules), and
+// the seven short rules are printed from the same document, so this page can
+// never disagree with /community-rules.
+import Pearl from '../layouts/Pearl.astro';
+import '../styles/pearl/pages/features.css';
+import Band from '../components/pearl/kit/Band.astro';
+import Btn from '../components/pearl/kit/Btn.astro';
+import Cell from '../components/pearl/kit/Cell.astro';
+import Cols from '../components/pearl/kit/Cols.astro';
+import Copy from '../components/pearl/kit/Copy.astro';
+import DataTable from '../components/pearl/kit/DataTable.astro';
+import Dates from '../components/pearl/kit/Dates.astro';
+import Faq from '../components/pearl/kit/Faq.astro';
+import GetApp from '../components/pearl/kit/GetApp.astro';
+import LinkList from '../components/pearl/kit/LinkList.astro';
+import Minis from '../components/pearl/kit/Minis.astro';
+import PageHero from '../components/pearl/kit/PageHero.astro';
+import Rows from '../components/pearl/kit/Rows.astro';
+import Split from '../components/pearl/kit/Split.astro';
+import Steps from '../components/pearl/kit/Steps.astro';
+import Stores from '../components/pearl/kit/Stores.astro';
+import Tickets from '../components/pearl/kit/Tickets.astro';
+import { INDEPENDENCE } from '../lib/site';
+import { COMMUNITY_RULES } from '../lib/community-rules';
+import { featureSchema } from '../lib/feature-schema';
+import {
+  COMMUNITY, COMMUNITY_FAQS, COMMUNITY_STEPS, FAN_RANKINGS_DATES, LIMITS, POINTS, PROFILE_PARTS, THREAD_KINDS,
+} from '../lib/community-facts';
+
+const TITLE = 'Volleyball Community: Fan Threads, Polls and Rankings | VOLI';
+const DESCRIPTION =
+  'Talk volleyball in the free VOLI app: threads and polls for NCAA, MLV and LOVB, weekly Fan Rankings for the pro leagues, community points and profiles.';
+
+const subnav = {
+  label: 'Community',
+  items: [
+    { href: '#how', label: 'How it works', short: 'How' },
+    { href: '#threads', label: 'Threads' },
+    { href: '#rankings', label: 'Fan Rankings', short: 'Rankings' },
+    { href: '#points', label: 'Points' },
+    { href: '#rules', label: 'Rules' },
+    { href: '#faq', label: 'FAQ' },
+  ],
+};
+
+const pts = (what: string) => POINTS.rows.find((r) => r[0] === what)![1];
+
+const GLANCE = [
+  { value: '3', label: 'official league threads: NCAA, MLV and LOVB' },
+  { value: pts('Post in a thread'), label: 'points for every post in a thread' },
+  { value: pts('Vote in an official poll'), label: 'points for a vote in an official poll' },
+  { value: 'Mondays', label: 'the MLV and LOVB Fan Rankings open' },
+];
+
+const BALLOT = [
+  { value: '1', label: 'ballot per account, yours to change until the poll closes' },
+  { value: 'Monday', label: 'open all day, midnight Eastern to midnight Pacific' },
+];
+
+const MORE = [
+  { href: COMMUNITY.rulesPath, label: 'The Community Rules' },
+  { href: '/fantasy', label: 'Fantasy volleyball' },
+  { href: '/pickem', label: "Pick 'Em: MLV and LOVB picks" },
+  { href: '/grid', label: 'The Grid: volleyball trivia' },
+];
+
+const schema = featureSchema({
+  url: COMMUNITY.url,
+  name: 'The VOLI Community',
+  description: DESCRIPTION,
+  about: 'Volleyball fan community: threads, polls and fan rankings',
+  crumb: 'Community',
+  faqs: COMMUNITY_FAQS,
+});
+---
+
+<Pearl title={TITLE} description={DESCRIPTION} section="community" subnav={subnav} schema={schema}>
+    <PageHero label="Volleyball community on VOLI" lines={[['Talk', 'volleyball.'], ['Rank the', 'league.']]}>
+        <p class="lede">The Community is where volleyball fans talk in the VOLI app: threads and polls about NCAA <span class="nb">Division I</span> women's volleyball, MLV and LOVB. Join the league threads, start your own, vote in the weekly Fan Rankings, and earn community points for taking part. It is free.</p>
+        <Stores />
+        <Tickets slot="art" label="The VOLI Community at a glance" items={GLANCE} />
+    </PageHero>
+
+    <Band id="how" lines={[{ text: 'How it works', size: 'sm' }]}>
+        <Steps items={COMMUNITY_STEPS} />
+    </Band>
+
+    <Band id="threads" title="Threads" sub="for every league and every match" em="every match">
+        <Cols ratio="46:50">
+            <Copy>
+                <p class="lede">A thread is a conversation with a subject. There are four kinds, and the Community page filters them by league.</p>
+                <Rows class="ft-rows" items={THREAD_KINDS} />
+                <p class="body">Any signed-in member can start a thread or a poll about NCAA, MLV or LOVB. A thread nobody else answers drops off the list after 14 days.</p>
+            </Copy>
+            <div class="ft-side">
+                <DataTable
+                  caption="Threads and polls: the limits"
+                  min="21rem"
+                  cols={[LIMITS.columns[0], { label: LIMITS.columns[1], class: 'l' }]}
+                  rows={LIMITS.rows}
+                />
+                <p class="small ft-note">These limits are the <a class="link" href={`${COMMUNITY.rulesPath}#threads-and-polls`}>Community Rules'</a> own.</p>
+            </div>
+        </Cols>
+    </Band>
+
+    <Band id="rankings" title="Fan Rankings" sub="every Monday" em="Rankings">
+        <Cols ratio="48:42" gap={6}>
+            <Copy>
+                <p class="lede">The Fan Rankings are official weekly polls where fans rank every team in a pro league, first to last.</p>
+                <p class="body">MLV and LOVB each get a preseason ranking, then a new one every Monday of the regular season. Put the teams in your order and send your ballot. The result stays hidden until the poll closes, so nobody votes with the crowd.</p>
+                <p class="body">When a poll closes, the fans' order feeds the Ranking sort for the pro teams on the app's Stats page.</p>
+                <Minis items={BALLOT} />
+            </Copy>
+            <div class="ft-side">
+                <h3 class="h3">The 2027 season</h3>
+                <Dates items={FAN_RANKINGS_DATES} />
+                <p class="small ft-note">{INDEPENDENCE}</p>
+            </div>
+        </Cols>
+    </Band>
+
+    <Band id="points" title="Community points" em="points">
+        <Cols ratio="44:52">
+            <Copy>
+                <p class="lede">Community points show how much a member adds to the conversation. The number sits under your photo in threads and on your profile.</p>
+                <p class="body">The total is counted fresh every time it is shown, and nothing is banked: if a post is deleted or removed, its points go with it. A total can go below zero. While it is under zero you can post once a day in public threads and cannot start a thread or a poll, until it is back at zero.</p>
+                <p class="body">Points are for recognition only. They have no cash value and cannot be traded or transferred.</p>
+                <h3 class="h3 ft-sub">Your public profile</h3>
+                <p class="body">Signed-in members can open your profile from your name or photo. It shows your username and photo, and:</p>
+                <Minis items={PROFILE_PARTS} />
+            </Copy>
+            <div class="ft-side">
+                <DataTable
+                  caption="How community points are earned"
+                  min="24rem"
+                  cols={[POINTS.columns[0], { label: POINTS.columns[1], class: 'fig' }, { label: POINTS.columns[2], class: 'l' }]}
+                  rows={POINTS.rows}
+                />
+                <p class="small ft-note">This table is the <a class="link" href={`${COMMUNITY.rulesPath}#community-points`}>Community Rules'</a> own.</p>
+            </div>
+        </Cols>
+    </Band>
+
+    <Split>
+        <Cell id="rules" title="The rules" sub="in short" em="short">
+            <p class="lede">{COMMUNITY_RULES.intro}</p>
+            <ol class="ft-rules">
+                {COMMUNITY_RULES.short.map((r) => <li><strong>{r.lead}</strong>{r.detail && ` ${r.detail}`}</li>)}
+            </ol>
+            <div class="btns">
+                <Btn href={COMMUNITY.rulesPath}>Read the Community Rules</Btn>
+            </div>
+        </Cell>
+        <Cell id="safety" title="Reports" sub="and blocking">
+            <p class="lede">See something that breaks the rules? Report it and move on.</p>
+            <p class="body">Press and hold a post to report it or to block the member who wrote it. A report is private: the person reported is never told who sent it, and VOLI aims to read every report within 24 hours.</p>
+            <p class="body">Blocking hides a member's posts and comments for you, and they are not told. Every removal, warning and mute on your own account is listed in Help, under Reports, with the rule involved.</p>
+            <p class="body">VOLI is for people 13 and older.</p>
+        </Cell>
+    </Split>
+
+    <Band id="faq" title="Questions" sub="about the Community" em="Community">
+        <Faq items={COMMUNITY_FAQS} fold={false}>
+            <Btn slot="more" href="/about#faq">All questions about VOLI</Btn>
+        </Faq>
+    </Band>
+
+    <Band id="more" kicker="More to do in" title="VOLI">
+        <Cols ratio="46:42" gap={6} align="center">
+            <Copy>
+                <p class="lede">The Community sits beside everything else in the app.</p>
+                <p class="body">Follow a match live and talk about it in its thread. Run a <a class="link" href="/fantasy">fantasy team</a> and argue with your league in its private thread. Call every pro match in <a class="link" href="/pickem">Pick 'Em</a>, then rank the teams on Monday.</p>
+            </Copy>
+            <LinkList label="More in VOLI" items={MORE} />
+        </Cols>
+    </Band>
+
+    <GetApp links={[
+      { href: '/', label: 'Everything in VOLI' },
+      { href: COMMUNITY.rulesPath, label: 'Community Rules' },
+      { href: '/fantasy', label: 'Fantasy volleyball' },
+      { href: '/pickem', label: "Pick 'Em" },
+    ]} />
+</Pearl>
