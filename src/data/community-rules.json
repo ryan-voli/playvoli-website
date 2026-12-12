@@ -1,6 +1,6 @@
 {
   "title": "VOLI Community Rules",
-  "updated": "December 8, 2026",
+  "updated": "December 12, 2026",
   "version": 1,
   "shortTitle": "The short version",
   "intro": "VOLI's community is for talking volleyball with people who love it. Seven rules cover almost everything:",
@@ -31,7 +31,7 @@
     },
     {
       "lead": "See something that breaks the rules? Report it and move on.",
-      "detail": "Moderators can remove posts, mute, suspend and close accounts."
+      "detail": "Moderators can remove posts, mute and close accounts."
     }
   ],
   "outro": "The sections below say what each rule means in practice, how threads, polls and community points work, why something gets removed, and what happens next.",
@@ -367,7 +367,7 @@
         },
         {
           "type": "text",
-          "text": "**One account each.** One person, one account. Do not share, sell or trade an account. Opening a new account to get around a mute, a suspension or a closed account closes both."
+          "text": "**One account each.** One person, one account. Do not share, sell or trade an account. Opening a new account to get around a mute or a closed account closes both."
         },
         {
           "type": "text",
@@ -453,7 +453,7 @@
         },
         {
           "type": "text",
-          "text": "A member who keeps farming can be muted or suspended like anyone else who keeps breaking a rule."
+          "text": "A member who keeps farming can be muted like anyone else who keeps breaking a rule."
         }
       ]
     },
@@ -590,18 +590,13 @@
             ],
             [
               "Mute",
-              "The member can read but not post in that thread, and cannot start threads or polls anywhere, for 5 minutes, 15 minutes, 1 hour, 6 hours, 24 hours or 7 days",
-              "A heated argument, spam, a repeat violation"
-            ],
-            [
-              "Suspension",
-              "The account cannot post, react, vote or start anything in the community for a set time",
-              "A serious violation, or repeats after a mute"
+              "The member can read everything but cannot post, or start threads or polls, anywhere in the community, for a set time from 5 minutes to 30 days or until VOLI lifts it. The support chat in Help stays open",
+              "A heated argument, spam, a serious or repeat violation"
             ],
             [
               "Account closure",
               "Permanent. Deleted accounts cannot be restored",
-              "The list below, or repeats after a suspension"
+              "The list below, or repeats after a mute"
             ]
           ]
         },
@@ -617,7 +612,7 @@
             "A credible threat of violence.",
             "Posting private information to get someone harassed.",
             "Scams, fraud or malware.",
-            "Coming back on a new account during a suspension or after a closure."
+            "Coming back on a new account during a mute or after a closure."
           ]
         },
         {
@@ -628,10 +623,11 @@
           "type": "list",
           "ordered": false,
           "items": [
-            "**By people.** The word filter stars and refuses words on its own. Every removal, mute, suspension and closure is decided by a VOLI moderator, admin or founder.",
+            "**By people.** The word filter stars and refuses words on its own. Every removal, warning, mute and closure is decided by a VOLI moderator, admin or founder.",
             "**On what was posted.** Moderators look at the post, the thread around it and the member's history. They do not act on report counts or on who the member is.",
             "**Staff follow these rules too.** A moderator who is part of an argument passes it to someone else.",
             "**History fades.** A violation stops counting once the member has gone 90 days without another. Closures are not affected.",
+            "**Your record is yours to see.** Every removal, warning and mute on your account is listed in Help, under Reports, with the rule involved, any note from the moderator and whether it still counts.",
             "**Games are separate but connected.** Cheating in fantasy, Pick 'Em, the bracket, The Grid or trivia is handled under that game's rules and can count here as well. A closed account loses its teams and entries. Prize eligibility follows each contest's Official Rules.",
             "**The law comes first.** VOLI reports child exploitation and credible threats to the authorities and keeps the content needed to do so."
           ]
@@ -661,14 +657,15 @@
         },
         {
           "type": "text",
-          "text": "The report goes to VOLI's moderation team, who mark it pending, under review, then resolved or dismissed. VOLI aims to read every report within 24 hours."
+          "text": "The report goes to VOLI's moderation team, who mark it pending, under review, then resolved or dismissed. VOLI aims to read every report within 24 hours. You can follow every report you send in Help, under Reports, along with any note the moderators left for you."
         },
         {
           "type": "list",
           "ordered": false,
           "items": [
             "**Report it, do not answer it.** Replying in kind can break the rules too.",
-            "**Names, photos and profiles.** These cannot be reported from the app yet. Email support@playvoli.com with the username and what you saw.",
+            "**Names, photos and profiles.** Open the member's profile from their name or photo and choose Report.",
+            "**Blocking.** Press and hold a post and choose Block Member, or open the member's profile and choose Block. Their posts and comments are hidden for you, with a line in their place that one tap opens, and they are not told. Unblock them from their profile or from your own Profile. VOLI staff cannot be blocked.",
             "**Do not misuse reports.** Reporting something you know is fine, or organising mass reports, is a violation.",
             "**Emergencies.** If someone is in immediate danger, contact local emergency services first. VOLI's moderators are not on duty around the clock.",
             "**Copyright.** Send copyright complaints to the Copyright Agent named in the Terms of Use."
@@ -676,13 +673,13 @@
         },
         {
           "type": "text",
-          "text": "**Appeals.** Anyone who had something removed, or was muted, suspended or closed, can ask for a second look."
+          "text": "**Appeals.** Anyone who had something removed, or was warned, muted or closed, can ask for a second look."
         },
         {
           "type": "list",
           "ordered": false,
           "items": [
-            "Email support@playvoli.com from the address on the account within 30 days. Say which decision it was and why you think it was wrong.",
+            "Message VOLI support in Help, under Contact, or email support@playvoli.com from the address on the account, within 30 days. Say which decision it was and why you think it was wrong.",
             "Someone other than the person who made the decision reviews it, and replies within 7 days.",
             "The decision stays in place while the appeal is open.",
             "One appeal per decision. The answer is final.",
