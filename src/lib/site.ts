@@ -16,7 +16,8 @@ export const MAIN_PAGES: MainPage[] = [
   { section: 'fantasy', href: '/fantasy', label: 'Fantasy' },
   { section: 'pickem', href: '/pickem', label: "Pick 'Em" },
   { section: 'grid', href: '/grid', label: 'The Grid' },
-  { section: 'bracket', href: '/bracket', label: 'Bracket' }, // seasonal: delete this line to take Bracket out of the top row
+  // Bracket is seasonal: out of the top row since 13 Dec 2026. To put it back, add
+  // { section: 'bracket', href: '/bracket', label: 'Bracket' } here, after The Grid.
   { section: 'community', href: '/community', label: 'Community' },
   { section: 'ask', href: '/ask', label: 'Ask VOLI' },
   { section: 'rankings', href: '/rankings', label: 'Top 100' },
