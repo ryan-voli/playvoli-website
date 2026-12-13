@@ -35,7 +35,7 @@ export const GRID_STEPS = [
   { title: 'Pick a square', text: 'Each of the nine squares sits where a row meets a column. Tap any empty one.' },
   { title: 'Name a player', text: 'Search by name and pick a player who fits both the row and the column of that square.' },
   { title: 'Nine guesses', text: 'A right answer lights the square up. A wrong one stays on show, and you can try that square again, but every try uses one of your nine guesses.' },
-  { title: 'See how you did', text: 'When your guesses are gone, tap any square to see every player who would have fit. Then check the leaderboard and share your grid.' },
+  { title: 'Share your squares', text: 'When your guesses are gone, share your result as a grid of green and red squares, with no answers given away. Then tap any square to see every player who would have fit.' },
 ];
 
 /** What a row or a column can be (the app guide's own list). */
@@ -52,6 +52,27 @@ export const GRID_CATEGORIES = [
 export const GRID_EXAMPLE = {
   cols: ['A team', 'A stat line', 'A draft round'],
   rows: ['Another team', 'All-Star', 'League champion'],
+};
+
+/** Sharing a result. The app's Share Results sheet writes exactly this: the
+ *  grid's number, the score out of nine, then the grid as three rows of
+ *  squares. Green is a right answer, red a wrong one, white a square that was
+ *  never answered (a second try elsewhere used its guess). No names, so nothing is given away. The grid number below
+ *  is the last grid of 2026; the squares are an example. */
+export const GRID_SHARE = {
+  head: `VOLI · The Grid #00${GRID.played2026}`,
+  score: '7/9',
+  rows: ['🟩🟩🟩', '🟩🟥🟩', '🟩⬜🟩'],
+  key: [
+    { square: '🟩', means: 'a right answer' },
+    { square: '🟥', means: 'a wrong answer' },
+    { square: '⬜', means: 'a square you ran out of guesses for' },
+  ],
+  ways: [
+    { title: 'Share', meta: 'Send it through any app on your phone: a text, a group chat, a post.' },
+    { title: 'Copy', meta: 'Copy the squares and paste them wherever you like.' },
+    { title: 'Share to League Chat', meta: "Post it straight into one of your fantasy leagues' chats." },
+  ],
 };
 
 /** The week: the three days a new grid opens. */
@@ -91,6 +112,11 @@ export const GRID_FAQS: Faq[] = [
     id: 'answers',
     q: 'Can I see the right answers?',
     a: `Yes, once you are done. When your ${GRID.guesses} guesses are used, tap any square to see every player who would have been right. After a grid locks, its answers are open to everyone.`,
+  },
+  {
+    id: 'share',
+    q: 'Can I share my result?',
+    a: `Yes, and it gives nothing away. When you finish, Share Results writes your grid as three rows of colored squares: green for a right answer, red for a wrong one and white for a square you ran out of guesses for, under the grid's number and your score out of ${GRID.squares}. There are no names in it, so friends can compare without seeing an answer. Send it through any app, copy it, or post it straight into a fantasy league's chat.`,
   },
   {
     id: 'late',

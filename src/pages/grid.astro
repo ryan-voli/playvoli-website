@@ -27,7 +27,7 @@ import Steps from '../components/pearl/kit/Steps.astro';
 import Stores from '../components/pearl/kit/Stores.astro';
 import { SCREENS } from '../lib/screens';
 import { featureSchema } from '../lib/feature-schema';
-import { GRID, GRID_CATEGORIES, GRID_DATES, GRID_EXAMPLE, GRID_FAQS, GRID_STEPS, GRID_WEEK } from '../lib/grid-facts';
+import { GRID, GRID_CATEGORIES, GRID_DATES, GRID_EXAMPLE, GRID_FAQS, GRID_SHARE, GRID_STEPS, GRID_WEEK } from '../lib/grid-facts';
 
 const TITLE = 'Volleyball Trivia Grid Game: The Grid, Free to Play | VOLI';
 const DESCRIPTION =
@@ -38,6 +38,7 @@ const subnav = {
   items: [
     { href: '#how', label: 'How to play', short: 'How' },
     { href: '#categories', label: 'Categories' },
+    { href: '#share', label: 'Share' },
     { href: '#schedule', label: 'Schedule' },
     { href: '#after', label: 'Scores' },
     { href: '#faq', label: 'FAQ' },
@@ -51,7 +52,7 @@ const SCORE = [
 
 const AFTER = [
   { title: 'See every answer', meta: `Once your ${GRID.guesses} guesses are used, tap any square to see every player who would have been right.` },
-  { title: 'Share your grid', meta: 'Send your result to friends and compare scores.' },
+  { title: 'Share your squares', meta: 'Send your result as a grid of colored squares that gives no answers away.', href: '#share' },
   { title: 'Go back to past grids', meta: 'Past grids stay on the page under the board. Review your answers, or finish one you left incomplete.' },
 ];
 
@@ -76,7 +77,7 @@ const schema = featureSchema({
     <link rel="preload" as="image" href={SCREENS.grid.src} type="image/webp" fetchpriority="high" slot="head" />
 
     <PageHero label="Volleyball trivia on VOLI" lines={[['Nine squares.'], ['Nine guesses.']]}>
-        <p class="lede">The Grid is a free volleyball trivia game in the VOLI app. Each grid is three rows by three columns: fill every square with a player who fits both its row and its column. A new grid opens every {GRID.days}, starting {GRID.returns}.</p>
+        <p class="lede">The Grid is a free volleyball trivia game in the VOLI app. Each grid is three rows by three columns: fill every square with a player who fits both its row and its column, then share your result in colored squares. A new grid opens every {GRID.days}, starting {GRID.returns}.</p>
         <Stores />
         <Stack slot="art" ratio="100/104">
             <Phone screen="grid" plain x={27} xm={22} y={0} w={46} wm={56} r={3.75} z={2} priority />
@@ -115,6 +116,27 @@ const schema = featureSchema({
                 <h3 class="h3 ft-sub">Nine guesses, no more</h3>
                 <p class="body">You have {GRID.guesses} guesses for the whole grid, one a square if every answer is right. Miss, and you can try that square again, but the new try comes out of the same nine, so another square goes without.</p>
             </div>
+        </Cols>
+    </Band>
+
+    <Band id="share" title="Share your squares" em="squares">
+        <Cols ratio="50:42" gap={6} align="center">
+            <Copy>
+                <p class="lede">The best part comes after the last guess. Share Results turns your grid into three rows of colored squares, so everyone can see how you did and nobody sees an answer.</p>
+                <ul class="ft-key">
+                    {GRID_SHARE.key.map((k) => <li><span aria-hidden="true">{k.square}</span> {k.means}</li>)}
+                </ul>
+                <p class="body">It carries the grid's number and your score out of {GRID.squares}, and no names, so you can post it before your friends have played.</p>
+                <Rows class="ft-rows" stack items={GRID_SHARE.ways} />
+            </Copy>
+            <figure class="ft-sharefig">
+                <div class="ft-share" role="img" aria-label={`A shared result: ${GRID_SHARE.head}, ${GRID_SHARE.score}. Seven green squares, one red square and one white square.`}>
+                    <p class="ft-share__head">{GRID_SHARE.head}</p>
+                    <p class="ft-share__score">{GRID_SHARE.score}</p>
+                    <p class="ft-share__rows">{GRID_SHARE.rows.map((r) => <span>{r}</span>)}</p>
+                </div>
+                <figcaption class="small ft-grid-cap">What a shared result looks like, exactly as the app writes it. The squares here are an example.</figcaption>
+            </figure>
         </Cols>
     </Band>
 

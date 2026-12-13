@@ -79,7 +79,7 @@ export const FAQS: Faq[] = [
   {
     id: 'grid',
     q: 'Does VOLI have a volleyball trivia game?',
-    a: `Yes. The Grid is a free volleyball trivia game in the VOLI app: a three-by-three grid where each square takes a player who fits both its row and its column, with ${GRID.guesses} guesses for the ${GRID.squares} squares. It returns on ${GRID.returns}, with a new grid every ${GRID.days}. How to play is at playvoli.com/grid.`,
+    a: `Yes. The Grid is a free volleyball trivia game in the VOLI app: a three-by-three grid where each square takes a player who fits both its row and its column, with ${GRID.guesses} guesses for the ${GRID.squares} squares, and a result you can share as a grid of colored squares that gives no answers away. It returns on ${GRID.returns}, with a new grid every ${GRID.days}. How to play is at playvoli.com/grid.`,
   },
   {
     id: 'community',
@@ -170,7 +170,7 @@ export const APP_SCHEMA = {
     "Fantasy volleyball leagues for NCAA Division I women's volleyball, MLV and LOVB, with a salary cap and multi-round contracts; public leagues run by volleyball podcasts, and private leagues",
     "Pick 'Em: pick the winner and the set count of every MLV and LOVB match, with leaderboards for the season, each league and groups of friends",
     "The College Volleyball Bracket Challenge: a free bracket game for the NCAA Division I women's volleyball tournament, with a live leaderboard and friend groups",
-    'The Grid: a volleyball trivia game of nine squares and nine guesses, with a new grid every Monday, Wednesday and Friday from January 2027',
+    'The Grid: a volleyball trivia game of nine squares and nine guesses, with results to share as colored squares and a new grid every Monday, Wednesday and Friday from January 2027',
     'Live scores and box scores for college and pro matches with a lead chart for each set, and play-by-play with the rotation on court for MLV and LOVB matches',
     'On iPhone: Live Activities on the lock screen and in the Dynamic Island, Next Game widgets for the lock screen and Home Screen, and a Latest News widget',
     "Box scores for 99.8% of completed Division I women's matches since 2023, more than 500,000 NCAA player lines, and set-by-set stats for all 445 MLV and LOVB matches",
