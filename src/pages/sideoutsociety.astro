@@ -10,10 +10,9 @@
 import LeaguePage from '../components/landers/LeaguePage.astro';
 import type { Lander } from '../components/landers/lander';
 
-// voli://league/<league id>/<join code>, as on /volleytalk and /mlm. Side Out
-// Society has no fantasy league in VOLI yet (content.podcasts.fantasy_league
-// is empty, 5 Dec 2026): fill this in when it exists.
-const LEAGUE: string | undefined = undefined;
+// voli://league/<league id>/<join code>, as on /volleytalk and /mlm. The Side
+// Out Society league was made on 14 Dec 2026 (MLV and LOVB players).
+const LEAGUE: string | undefined = 'voli://league/dab7fe34-dd2f-4648-a93b-74c4183a6895/1113-4dd4-2bd4';
 
 const shared = {
   slug: 'sideoutsociety',
