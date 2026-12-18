@@ -111,6 +111,18 @@
       "source": "/index.html",
       "destination": "https://playvoli.com/",
       "statusCode": 301
+    },
+    {
+      "source": "/oauth-callback.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*Android.*"
+        }
+      ],
+      "destination": "/oauth-callback",
+      "statusCode": 302
     }
   ]
 }

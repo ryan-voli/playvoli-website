@@ -50,7 +50,7 @@ import Layout from '../layouts/Layout.astro';
                     document.getElementById('open-app-btn').addEventListener('click', function() {
                         window.location.href = deepLinkUrl;
                     });
-                }, 3000);
+                }, 2000);
             } catch (error) {
                 document.getElementById('status-message').textContent = 'Something went wrong. Please try again.';
                 document.getElementById('fallback-actions').classList.remove('hidden');
